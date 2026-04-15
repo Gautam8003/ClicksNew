@@ -1,0 +1,23 @@
+/* GLOBAL RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ROOT (keep for fonts & rendering) */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* BODY RESET (IMPORTANT) */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}

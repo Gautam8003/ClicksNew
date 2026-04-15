@@ -1,0 +1,15 @@
+.book-container{
+    width: 100%;
+    min-height: 82vh;
+}
+
+.book-form{
+    width:100%;
+    padding: 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    gap: 10px;
+    position: relative;
+}
+

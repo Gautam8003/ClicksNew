@@ -1,0 +1,16 @@
+.footer{
+    width: 100%;
+    min-height: 10vh;
+    background-color: #99BC85;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0; 
+    box-sizing: border-box;
+}
+
+.footer p {
+    color: black ;
+}

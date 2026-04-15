@@ -1,0 +1,10 @@
+
+.book-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.book-container p{
+    font-size: 20px;
+}
+

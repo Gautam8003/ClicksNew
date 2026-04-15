@@ -1,0 +1,49 @@
+.login-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(6px) ;
+    background-color: rgba(0, 0, 0, 0.45);
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.login-box{
+    width: 400px;
+    padding: 25px;
+    border-radius: 16px;
+    position: relative;
+    background-color: rgba(255, 255, 255, alpha0.65);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    animation: scaleIn 0.25 easeIn forwards;
+}
+
+.login-content {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    gap: 15px;
+}
+
+.input-field{
+    width: 100%;
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+}
+
+.button{
+    padding: 7px;
+    font: 2px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
