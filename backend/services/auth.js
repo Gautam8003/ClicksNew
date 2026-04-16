@@ -68,7 +68,7 @@ export const contact = (name, email, query) => {
 
   export const book = (name , date, phone) => {
       const phoneRegex = /^[0-9]{10}$/;
-
+6
     if (!phoneRegex.test(phone)){
         return Promise.reject(new Error("invalid number"));
       }
