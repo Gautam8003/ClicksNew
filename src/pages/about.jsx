@@ -4,8 +4,10 @@ import { Link } from "react-router-dom";
 
 export default function About(){
     return(
-        <div className="aboutcontainer">
-             <h1>How we started </h1>
+        <div className="about-container">
+            <div className="about-section">
+             <p>How we started </p>
+             </div>
         </div> 
     );
 

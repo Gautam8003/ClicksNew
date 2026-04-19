@@ -1,10 +1,44 @@
-
 .book-container {
     width: 100%;
     min-height: 100vh;
 }
 
-.book-container p{
-    font-size: 20px;
+.book-section {
+    width: 100%;
+    min-height: 10vh;
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #E4EFE7;
+    padding: 20px;
+    color: #222;
 }
 
+.book-section p {
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 15vh;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .book-section p {
+        font-size: 20px;
+        margin-top: 10vh;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .book-section {
+        padding: 16px;
+        min-height: 8vh;
+    }
+
+    .book-section p {
+        font-size: 16px;
+        margin-top: 8vh;
+    }
+}

@@ -1,10 +1,10 @@
-.book-container{
+.book-container {
     width: 100%;
     min-height: 82vh;
 }
 
-.book-form{
-    width:100%;
+.book-form {
+    width: 100%;
     padding: 80px;
     display: grid;
     grid-template-columns: 1fr;
@@ -13,3 +13,16 @@
     position: relative;
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+    .book-form {
+        padding: 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .book-form {
+        padding: 20px 16px;
+    }
+}

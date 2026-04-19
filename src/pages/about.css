@@ -1,2 +1,44 @@
+.about-container {
+    width: 100%;
+    min-height: 100vh;
+}
 
+.about-section {
+    width: 100%;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #E4EFE7;
+    margin-top: 5px;
+    color: #222;
+}
 
+.about-section p {
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 15vh;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .about-section p {
+        font-size: 20px;
+        margin-top: 10vh;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .about-section {
+        padding: 16px;
+        min-height: 8vh;
+    }
+
+    .about-section p {
+        font-size: 16px;
+        margin-top: 8vh;
+    }
+}

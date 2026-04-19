@@ -6,7 +6,7 @@ body {
     color: #222;
 }
 
-/* scrollbar (optional, fine) */
+/* scrollbar */
 body::-webkit-scrollbar {
     width: 8px;
 }
@@ -26,7 +26,7 @@ body::-webkit-scrollbar-thumb:hover {
 
 .home-container {
     width: 100%;
-    min-height: 100vh; 
+    min-height: 100vh;
 }
 
 .hero-section {
@@ -46,4 +46,25 @@ body::-webkit-scrollbar-thumb:hover {
     font-weight: 500;
     text-align: center;
     margin-top: 15vh;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .hero-section p {
+        font-size: 20px;
+        margin-top: 10vh;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 16px;
+        min-height: 8vh;
+    }
+
+    .hero-section p {
+        font-size: 16px;
+        margin-top: 8vh;
+    }
 }

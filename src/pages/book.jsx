@@ -6,7 +6,7 @@ import BookGrid from "../components/bookgrid";
 export default function Book() {
     return (
         <div className="book-container">
-            <div className="form">
+            <div className="book-section">
                 <p>Book your date </p>
             </div>
             <BookGrid/>

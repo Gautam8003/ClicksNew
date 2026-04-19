@@ -3,21 +3,100 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* ROOT (keep for fonts & rendering) */
+/* ROOT */
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  font-size: 16px;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* BODY RESET (IMPORTANT) */
+/* BODY */
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden; /* ✅ prevents horizontal scroll on mobile */
+}
+
+/* FLUID TYPOGRAPHY */
+h1 { font-size: clamp(24px, 5vw, 48px); }
+h2 { font-size: clamp(20px, 4vw, 36px); }
+h3 { font-size: clamp(18px, 3vw, 28px); }
+p  { font-size: clamp(14px, 2vw, 16px); }
+
+/* IMAGES — never overflow */
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* LINKS */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* BUTTONS — base reset */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* INPUTS — base reset */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%; /* ✅ inputs fill their container on mobile */
+}
+
+/* REUSABLE CONTAINER */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px); /* ✅ fluid side padding */
+}
+
+/* ───── BREAKPOINTS ───── */
+
+/* Tablet — 768px and above */
+@media (min-width: 768px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* Desktop — 1024px and above */
+@media (min-width: 1024px) {
+  :root {
+    font-size: 18px;
+  }
+}
+
+/* Large screens — 1440px and above */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* ───── MOBILE SPECIFICS ───── */
+@media (max-width: 767px) {
+  button {
+    width: 100%;      /* ✅ full width buttons on mobile */
+    padding: 12px;
+  }
 }

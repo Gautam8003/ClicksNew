@@ -3,27 +3,28 @@ import "./login.css";
 import { login } from "../../backend/services/auth";
 
 export default function Login({ open, onClose }) {
-  if (!open) return null;
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+
+  if (!open) return null;
 
   const handleLogin = async () => {
-    try {
-      const user = await login(email, password);
-      alert("Login successful ");
+    setError("");
+    setLoading(true);
 
-      console.log("User:", user);
+    const result = await login(email, password); // ✅ no try/catch, login never throws
 
-      // 👉 close modal after login
+    setLoading(false);
+
+    if (result.status === "success") {
+      alert("Login successful");
+      console.log("User:", result.user); // ✅ access result.user, not result
       onClose();
-
-      // 👉 optional redirect
-      // window.location.href = "/dashboard";
-
-    } catch (error) {
-      alert(error.message);
+    } else {
+      setError(result.message); // ✅ show the actual error to the user
     }
   };
 
@@ -32,7 +33,6 @@ export default function Login({ open, onClose }) {
       <div className="login-box" onClick={(e) => e.stopPropagation()}>
         <div className="login-content">
 
-          {/*  EMAIL */}
           <input
             type="email"
             placeholder="Enter your Email"
@@ -41,7 +41,6 @@ export default function Login({ open, onClose }) {
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          {/* ✅ PASSWORD */}
           <input
             type="password"
             placeholder="Enter the password"
@@ -50,9 +49,12 @@ export default function Login({ open, onClose }) {
             onChange={(e) => setPassword(e.target.value)}
           />
 
+          {/* ✅ Error message shown inline */}
+          {error && <p className="error-text">{error}</p>}
+
           <div className="button">
-            <button type="button" onClick={handleLogin}>
-              Submit
+            <button type="button" onClick={handleLogin} disabled={loading}>
+              {loading ? "Logging in..." : "Submit"}
             </button>
           </div>
 
