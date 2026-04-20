@@ -2,24 +2,23 @@ import React, { useState, useEffect } from "react";
 import "./navbar.css";
 import { Link } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../backend/firebase"; // adjust path to your firebase config
+import { auth } from "../../backend/firebase";
 import { logout } from "../../backend/services/auth";
 
 export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
 
   const [currentUser, setCurrentUser] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false); // ✅ hamburger state
 
-  // Watches Firebase auth state automatically
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user && user.emailVerified) {
-        setCurrentUser(user);  
+        setCurrentUser(user);
       } else {
-        setCurrentUser(null);  
+        setCurrentUser(null);
       }
     });
-
-    return () => unsubscribe(); 
+    return () => unsubscribe();
   }, []);
 
   const handleLogout = async () => {
@@ -29,14 +28,13 @@ export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
     }
   };
 
-  // Add this function after handleLogout
-const handleBookClick = (e) => {
-  if (!currentUser) {
-    e.preventDefault();
-    alert("Please login to access the Book page");
-  }
-};
-
+  const handleBookClick = (e) => {
+    if (!currentUser) {
+      e.preventDefault();
+      alert("Please login to access the Book page");
+    }
+    setMenuOpen(false); // close menu after click
+  };
 
   return (
     <nav className="navbar">
@@ -44,15 +42,27 @@ const handleBookClick = (e) => {
         <Link to={"/"}>clicks</Link>
       </div>
 
-      <div className="rightside">
+      {/* ✅ Hamburger icon — only visible on mobile */}
+      <button
+        className="hamburger"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <div className={`rightside ${menuOpen ? "open" : ""}`}>
         <ul className="nav-links">
-          <li><Link to="/book" id="booklink" onClick={handleBookClick}>Book</Link></li>
           <li>
-            <button className="contact-button" onClick={onContactClick}>
+            <Link to="/book" onClick={handleBookClick}>Book</Link>
+          </li>
+          <li>
+            <button className="contact-button" onClick={() => { onContactClick(); setMenuOpen(false); }}>
               Contact
             </button>
           </li>
-          <li><Link to="/about">About</Link></li>
+          <li>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>About</Link>
+          </li>
         </ul>
 
         <div className="nav-buttons">
@@ -60,8 +70,8 @@ const handleBookClick = (e) => {
             <button className="login" onClick={handleLogout}>Logout</button>
           ) : (
             <>
-              <button className="login" onClick={onLoginClick}>Login</button>
-              <button className="signin" onClick={onSignClick}>SignIn</button>
+              <button className="login" onClick={() => { onLoginClick(); setMenuOpen(false); }}>Login</button>
+              <button className="signin" onClick={() => { onSignClick(); setMenuOpen(false); }}>SignIn</button>
             </>
           )}
         </div>

@@ -63,6 +63,11 @@
     color: #FDFAF6;
 }
 
+/* Hamburger — hidden on desktop */
+.hamburger {
+    display: none;
+}
+
 /* Tablet */
 @media (max-width: 768px) {
     .rightside {
@@ -82,27 +87,72 @@
 }
 
 /* Mobile */
-@media (max-width: 480px) {
-    .nav-links {
-        display: none; /* ✅ hide links on mobile — too cramped */
-    }
 
+@media (max-width: 480px) {
     .navbar {
         padding: 10px 14px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* ✅ start from left */
     }
 
-    .nav-logo a {
-        font-size: 17px;
+    .nav-logo {
+        flex: 1; /* ✅ logo takes all available space */
+    }
+
+    .hamburger {
+        display: flex;
+        justify-content: right;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 100;
+        padding: 0;
+        line-height: 1;
+        height: 100%;
+        margin-left: auto;
+        /* no order, no margin needed — logo flex:1 pushes it right */
     }
 
     .rightside {
-        gap: 10px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 55px;
+        left: 0;
+        width: 100%;
+        background-color: #FDFAF6;
+        padding: 20px;
+        gap: 16px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 99;
     }
 
-    .contact-button,
+    .rightside.open {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+
     .login,
-    .signin {
-        font-size: 13px;
-        padding: 6px 8px;
+    .signin,
+    .contact-button {
+        width: 100%;
+        font-size: 15px;
     }
 }

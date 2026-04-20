@@ -6,23 +6,22 @@ import { Link } from "react-router-dom";
 export default function Photogrid(){
     
     const photos =[
-            {src : "/photos/maternity.jpg",title : "maternity"},
-            {src : "/photos/birthday.jpg",title : "birthday"},
-            {src : "/photos/travel.jpg",title : "travel"},
-            {src : "/photos/Wedding.jpg", title: "wedding"},
-            {src : "/photos/maternity.jpg",title : "maternity"},
-            {src : "/photos/birthday.jpg",title : "birthday"},
-            {src : "/photos/travel.jpg",title : "travel"},
-            {src : "/photos/Wedding.jpg", title: "wedding"},
-            {src : "/photos/maternity.jpg",title : "maternity"},
-            {src : "/photos/birthday.jpg",title : "birthday"},
-            {src : "/photos/travel.jpg",title : "travel"},
-            {src : "/photos/Wedding.jpg", title: "wedding"},
-            {src : "/photos/maternity.jpg",title : "maternity"},
-            {src : "/photos/birthday.jpg",title : "birthday"},
-            {src : "/photos/travel.jpg",title : "travel"},
-            {src : "/photos/Wedding.jpg", title: "wedding"},
-    
+            {src : "/photos/maternity.jpg"},
+            {src : "/photos/birthday.jpg"},
+            {src : "/photos/travel.jpg"},
+            {src: "/photos/Wedding.jpg"},
+            {src: "/photos/maternity.jpg"},
+            {src: "/photos/birthday.jpg"},
+            {src: "/photos/travel.jpg"},
+            {src: "/photos/Wedding.jpg"},
+            {src: "/photos/maternity.jpg"},
+            {src: "/photos/birthday.jpg"},
+            {src: "/photos/travel.jpg"},
+            {src: "/photos/Wedding.jpg"},   
+            {src: "/photos/maternity.jpg"},
+            {src: "/photos/birthday.jpg"},
+            {src: "/photos/travel.jpg"},
+            {src: "/photos/Wedding.jpg"},
     ];
     
     return(
