@@ -8,7 +8,7 @@ import { logout } from "../../backend/services/auth";
 export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
 
   const [currentUser, setCurrentUser] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false); // ✅ hamburger state
+  const [menuOpen, setMenuOpen] = useState(false); // 
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
