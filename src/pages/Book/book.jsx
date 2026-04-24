@@ -1,7 +1,7 @@
 import React from "react";
 import "./book.css";
 import { Link } from "react-router-dom";
-import BookGrid from "../components/bookgrid";
+import BookGrid from "../../pages/Book/bookgrid";
 
 export default function Book() {
     return (

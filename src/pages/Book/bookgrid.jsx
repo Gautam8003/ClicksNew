@@ -2,7 +2,7 @@ import React from "react";
 import "./bookgrid.css";
 import { Link, useNavigate } from "react-router-dom";  // add useNavigate
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../backend/firebase";          // adjust path
+import { auth } from "../../../backend/firebase";          // adjust path
 
 export default function BookGrid() {
   const navigate = useNavigate();

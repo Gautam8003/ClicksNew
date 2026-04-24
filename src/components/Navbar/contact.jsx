@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./contact.css";
-import {contact} from "../../backend/services/auth.js"
+import {contact} from "../../../backend/services/auth.js"
 
 export default function Contact({ open, onClose, children }) {
     if (!open) return null;

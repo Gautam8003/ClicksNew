@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./login.css";
-import { login } from "../../backend/services/auth";
+import { login } from "../../../backend/services/auth";
 import { useNavigate } from "react-router-dom";
 
 export default function Login({ open, onClose ,onLoginSuccess}) {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./bookform.css";
-import { book } from "../../backend/services/auth.js";
-import { auth, db } from "../../backend/firebase.js";
+import { book } from "../../../backend/services/auth.js";
+import { auth, db } from "../../../backend/firebase.js";
 import { ref, onValue } from "firebase/database";
 
 const getTomorrow = () => {

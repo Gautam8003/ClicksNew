@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { logout } from "../../backend/services/auth.js";
+import { logout } from "../../../backend/services/auth.js";
 import './admin.css';
 
 export default function Admin() {

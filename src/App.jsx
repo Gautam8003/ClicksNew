@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import Book from "./pages/book";
-import About from "./pages/about";
-import BookForm from "./pages/bookform";
-import Home from "./pages/home";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
-import Contact from "./components/contact";
-import Login from "./components/login";
-import Sign from "./components/sign";
-import Admin from "./pages/admin";
+import Book from "./pages/Book/book";
+import About from "./pages/About/about";
+import BookForm from "./pages/Book/bookform";
+import Home from "./pages/Home/home";
+import Navbar from "./components/Navbar/navbar";
+import Footer from "./components/Footer/footer";
+import Contact from "./components/Navbar/contact";
+import Login from "./components/Navbar/login";
+import Sign from "./components/Navbar/sign";
+import Admin from "./pages/Admin/admin";
 
 function ProtectedRoute({ children, isAdmin }) {
   return isAdmin ? children : <Navigate to="/" replace />;

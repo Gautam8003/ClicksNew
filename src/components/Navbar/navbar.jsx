@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import "./navbar.css";
 import { Link, useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../backend/firebase";
-import { logout } from "../../backend/services/auth";
+import { auth } from "../../../backend/firebase";
+import { logout } from "../../../backend/services/auth";
 import { Navigate } from "react-router-dom";
 
 export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {

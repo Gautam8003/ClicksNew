@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./sign.css";
-import { signUp } from "../../backend/services/auth.js";
+import { signUp } from "../../../backend/services/auth.js";
 
 
 export default function Sign({ open, onClose }) {
