@@ -1,9 +1,12 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../../backend/services/auth.js";
+//import Bookings from "./bookings.jsx;
+//import Contacts from "./contacts.jsx";
+//import Users from "./users.jsx";
 import './admin.css';
 
-export default function Admin() {
+export default function Admin({ onLogout }) {
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -12,25 +15,37 @@ export default function Admin() {
     }
   }, [navigate]);
 
-  
- const handleLogout = async () => {
+  const handleLogout = async () => {
     try {
       const result = await logout();
       if (result.status === "success") {
-        onLogout();                   // ← calls App's handleLogout (clears localStorage + setIsAdmin(false))
-        navigate('/', { replace: true });
+        onLogout();
+        navigate("/", { replace: true });
       }
     } catch (error) {
       console.error("Logout failed:", error);
     }
   };
 
-
   return (
     <div className="admin-container">
+
       <div className="admin-section">
         <p>Admin Control</p>
       </div>
+
+      <div className="admin-box">
+        <div className="bookings">
+          Bookings
+        </div>
+        <div className="contacts">
+          Contacts
+        </div>
+        <div className="users">
+          Users
+        </div>
+      </div>
+
     </div>
   );
 }
