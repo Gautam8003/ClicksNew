@@ -3,7 +3,7 @@ import "./login.css";
 import { login } from "../../backend/services/auth";
 import { useNavigate } from "react-router-dom";
 
-export default function Login({ open, onClose }) {
+export default function Login({ open, onClose ,onLoginSuccess}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -30,12 +30,12 @@ export default function Login({ open, onClose }) {
     if (result.status === "success") {
       if (result.user.email === ADMIN_EMAIL) {
         localStorage.setItem("isAdmin", "true");
-        onClose();
+        onLoginSuccess();
         navigate("/admin");
+        onClose();
       } else {
         onClose();
-        // normal user flow — navigate wherever non-admin users should go
-        navigate("/#");
+        navigate("/");
       }
     } else {
       setError(result.message);

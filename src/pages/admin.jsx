@@ -13,18 +13,17 @@ export default function Admin() {
   }, [navigate]);
 
   
-  const handleLogout = async () => {
-  try {
-    const result = await logout();
-    if (result.status === "success") {
-      setCurrentUser(null);
-      localStorage.removeItem("isAdmin"); // ✅ clear the guard
-      navigate('/', { replace: true });
+ const handleLogout = async () => {
+    try {
+      const result = await logout();
+      if (result.status === "success") {
+        onLogout();                   // ← calls App's handleLogout (clears localStorage + setIsAdmin(false))
+        navigate('/', { replace: true });
+      }
+    } catch (error) {
+      console.error("Logout failed:", error);
     }
-  } catch (error) {
-    console.error("Logout failed:", error);
-  }
-};
+  };
 
 
   return (
