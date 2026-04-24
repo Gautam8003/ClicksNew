@@ -74,11 +74,11 @@ export default function BookForm() {
   };
 
   return (
-    <div className="book-container">
-      <div className="book-box">
+    <div className="bookform-container">
+      <div className="bookform-box">
 
         {/* ───── LEFT — Booking Form ───── */}
-        <div className="book-left">
+        <div className="bookform-left">
           <h2 className="form-title">New Booking</h2>
 
           <input
@@ -131,10 +131,10 @@ export default function BookForm() {
         </div>
 
         {/* ───── DIVIDER ───── */}
-        <div className="book-divider" />
+        <div className="bookform-divider" />
 
         {/* ───── RIGHT — Previous Bookings ───── */}
-        <div className="book-right">
+        <div className="bookform-right">
           <h2 className="form-title">Previous Bookings</h2>
 
           {prevBookings.length === 0 ? (

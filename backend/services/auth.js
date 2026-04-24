@@ -83,12 +83,12 @@ export const login = async (email, password) => {
 export const logout = async () => {
   try {
     await signOut(auth);
+    localStorage.removeItem("isAdmin"); // ✅ clear it here, once, for everywhere
     return { status: "success" };
   } catch (error) {
     return { status: "error", message: error.message };
   }
 };
-
 // ─── Contact ──────────────────────────────────────────────────────────────────
 export const contact = (name, email, query) => {
   if (!email.includes("@")) {

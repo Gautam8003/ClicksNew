@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from "react";
 import "./navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../backend/firebase";
 import { logout } from "../../backend/services/auth";
+import { Navigate } from "react-router-dom";
 
 export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
 
   const [currentUser, setCurrentUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false); // 
+  const navigate = useNavigate();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -21,12 +23,14 @@ export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
     return () => unsubscribe();
   }, []);
 
-  const handleLogout = async () => {
-    const result = await logout();
-    if (result.status === "success") {
-      setCurrentUser(null);
-    }
-  };
+const handleLogout = async () => {
+  const result = await logout();
+  if (result.status === "success") {
+    setCurrentUser(null);
+    localStorage.removeItem("isAdmin"); // 
+    navigate('/', { replace: true });   // 
+  }
+};
 
   const handleBookClick = (e) => {
     if (!currentUser) {
@@ -71,6 +75,7 @@ export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
           ) : (
             <>
               <button className="login" onClick={() => { onLoginClick(); setMenuOpen(false); }}>Login</button>
+    
               <button className="signin" onClick={() => { onSignClick(); setMenuOpen(false); }}>SignIn</button>
             </>
           )}
