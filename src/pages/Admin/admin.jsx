@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../../backend/services/auth.js";
-//import Bookings from "./bookings.jsx;
-//import Contacts from "./contacts.jsx";
-//import Users from "./users.jsx";
+import Bookings from "./bookings.jsx";
+import Contacts from "./contacts.jsx";
+import Users from "./users.jsx";
 import './admin.css';
 
 export default function Admin({ onLogout }) {
@@ -36,16 +36,18 @@ export default function Admin({ onLogout }) {
 
       <div className="admin-box">
         <div className="bookings">
-          Bookings
+          <p>Bookings</p>
+          <Bookings/>
         </div>
         <div className="contacts">
-          Contacts
+          <p>Contacts</p>
+          <Contacts/>
         </div>
         <div className="users">
-          Users
+          <p>Users</p>
+          <Users/>
         </div>
       </div>
-
     </div>
   );
 }

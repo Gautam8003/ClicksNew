@@ -166,6 +166,19 @@
   padding: 40px 0;
 }
 
+.bookings{
+  text-align: center;
+}
+
+.contacts{
+  text-align: center;
+}
+
+.users{
+  text-align: center;
+}
+
+
 /* ─── Responsive ─── */
 
 @media (max-width: 900px) {
