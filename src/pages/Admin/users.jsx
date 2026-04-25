@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue, remove } from "firebase/database";
 import { db } from "../../../backend/firebase";
+import './users.css';
 
 export default function Users() {
   const [users, setUsers] = useState(null);
@@ -18,6 +19,11 @@ export default function Users() {
     return () => unsubscribe();
   }, []);
 
+  const handleDelete = async (uid) => {
+    const userRef = ref(db, `users/${uid}`);
+    await remove(userRef);
+  };
+
   if (loading) {
     return <p>Loading users...</p>;
   }
@@ -32,9 +38,9 @@ export default function Users() {
 
   return (
     <div id="users-container">
-          <div className="count-banner">
-            Total Users: <span>{sortedUsers.length}</span>
-          </div>
+      <div className="count-banner">
+        Total Users: <span>{sortedUsers.length}</span>
+      </div>
       {sortedUsers.map(([uid, user], index) => (
         <div key={uid} className="user-card">
           <div className="user-header">
@@ -47,6 +53,7 @@ export default function Users() {
             <p><strong>Total Bookings:</strong>{" "}
               {user.bookings ? Object.keys(user.bookings).length : 0}
             </p>
+            <button onClick={() => handleDelete(uid)}>Delete</button>
           </div>
         </div>
       ))}

@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+
+#contacts-container {
+  font-family: 'Inter', sans-serif;
+  padding: 16px;
+}
+
+/* ── Count Banner ── */
+.count-banner {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.count-banner span {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ── Contact Card ── */
+.contact-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.contact-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Contact Header ── */
+.contact-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.contact-serial {
+ font-size: 11px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 5px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+.contact-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── Contact Body ── */
+.contact-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-body p {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.contact-body p strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ── Meta ── */
+.contact-meta {
+  font-size: 12px !important;
+  color: #9ca3af !important;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ── Delete Button ── */
+.contact-body button {
+  align-self: flex-end;
+  margin-top: 4px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  color: #dc2626;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-body button:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+/* ── Empty State ── */
+.no-contacts {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  #contacts-container {
+    padding: 24px 14px 48px;
+  }
+
+  .contact-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .contact-body button {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-name {
+    font-size: 13px;
+  }
+
+  .contact-body p {
+    font-size: 13px;
+  }
+}

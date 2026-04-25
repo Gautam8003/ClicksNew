@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ref, onValue } from "firebase/database";
 import { db } from "../../../backend/firebase";
+import './bookings.css';
 
 export default function Bookings() {
   const [bookings, setBookings] = useState(null);
@@ -47,7 +48,7 @@ export default function Bookings() {
             <p><strong>Phone:</strong> {booking.phone}</p>
             <p><strong>Address:</strong> {booking.address}</p>
             <p className="booking-meta">
-              Created: {new Date(booking.createdAt).toLocaleString()}
+              Booked On: {new Date(booking.createdAt).toLocaleString()}
             </p>
           </div>
         </div>

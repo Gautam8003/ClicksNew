@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue, remove } from "firebase/database";
 import { db } from "../../../backend/firebase";
+import './contacts.css';
 
 export default function Contacts() {
   const [contacts, setContacts] = useState(null);
@@ -18,6 +19,11 @@ export default function Contacts() {
     return () => unsubscribe();
   }, []);
 
+  const handleDelete = async (key) => {
+    const contactRef = ref(db, `contacts/${key}`);
+    await remove(contactRef);
+  };
+
   if (loading) {
     return <p>Loading contacts...</p>;
   }
@@ -32,10 +38,10 @@ export default function Contacts() {
 
   return (
     <div id="contacts-container">
-         <div className="count-banner">
-            Total Contacts: <span>{sortedContacts.length}</span>
-         </div>
-        {sortedContacts.map(([key, contact], index) => (
+      <div className="count-banner">
+        Total Contacts: <span>{sortedContacts.length}</span>
+      </div>
+      {sortedContacts.map(([key, contact], index) => (
         <div key={key} className="contact-card">
           <div className="contact-header">
             <span className="contact-serial">#{index + 1}</span>
@@ -47,6 +53,7 @@ export default function Contacts() {
             <p className="contact-meta">
               Created: {new Date(contact.createdAt).toLocaleString()}
             </p>
+            <button onClick={() => handleDelete(key)}>Delete</button>
           </div>
         </div>
       ))}

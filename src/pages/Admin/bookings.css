@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* ── Booking Container ── */
+/* Height & overflow controlled by .bookings panel in admin.css */
+#booking-container {
+  font-family: 'Inter', sans-serif;
+  padding: 16px;
+}
+
+/* ── Count Banner ── */
+.count-banner {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  background: #f5f6fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: inline-block;
+  margin: 14px 14px 10px 14px;
+  flex-shrink: 0;
+}
+
+.count-banner span {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ── Booking Card ── */
+.booking-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.booking-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Booking Header ── */
+.booking-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.booking-serial {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 5px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+.booking-date,
+.booking-time {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.booking-date {
+  margin-left: auto;
+}
+
+.booking-time {
+  padding-left: 10px;
+  border-left: 1px solid #e5e7eb;
+}
+
+/* ── Booking Body ── */
+.booking-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booking-body p {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.booking-body p strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+/* ── Meta ── */
+.booking-meta {
+  font-size: 11px !important;
+  color: #9ca3af !important;
+  margin-top: 2px !important;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ── Empty State ── */
+.no-bookings {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  #booking-container {
+    padding: 12px;
+  }
+
+  .booking-date {
+    margin-left: 0;
+  }
+}

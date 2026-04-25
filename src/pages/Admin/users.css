@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#users-container {
+  font-family: 'Inter', sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+/* ── Count Banner ── */
+.count-banner {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.count-banner span {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ── User Card ── */
+.user-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.user-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ── User Header ── */
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.user-serial {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 5px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* ── User Body ── */
+.user-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-body p {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.user-body p strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.user-body code {
+  font-size: 12px;
+  color: #6b7280;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 1px 6px;
+  word-break: break-all;
+}
+
+/* ── Delete Button ── */
+.user-body button {
+  align-self: flex-end;
+  margin-top: 4px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  color: #dc2626;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.user-body button:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+}
+
+/* ── Empty State ── */
+.no-users {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 60px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  #users-container {
+    padding: 24px 14px 48px;
+  }
+
+  .user-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .user-body button {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .user-name {
+    font-size: 13px;
+  }
+
+  .user-body p {
+    font-size: 13px;
+  }
+
+  .user-body code {
+    font-size: 11px;
+  }
+}

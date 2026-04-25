@@ -4,6 +4,7 @@ import { logout } from "../../../backend/services/auth.js";
 import Bookings from "./bookings.jsx";
 import Contacts from "./contacts.jsx";
 import Users from "./users.jsx";
+import Completed from "./completed.jsx";
 import './admin.css';
 
 export default function Admin({ onLogout }) {
@@ -46,6 +47,10 @@ export default function Admin({ onLogout }) {
         <div className="users">
           <p>Users</p>
           <Users/>
+        </div>
+        <div className="completed">
+          <p>Completed</p>
+          <Completed/>
         </div>
       </div>
     </div>

@@ -27,70 +27,110 @@
 
 .admin-section p {
   font-size: 24px;
-    font-weight: 500;
-    text-align: center;
-    margin-top: 15vh;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 15vh;
 }
-
 
 /* ─── Main Content Box ─── */
 
 .admin-box {
   width: 90%;
   max-width: 1300px;
-  min-height: 75vh;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   border-radius: 12px;
   background-color: transparent;
   margin: 32px auto;
   padding: 0;
+
+  /* panels align to top, not stretch */
+  align-items: start;
 }
 
 /* ─── Panel Shared Styles ─── */
 
 .bookings,
 .contacts,
-.users {
-  flex: 1;
-  min-height: 60vh;
+.users,
+.completed {
   background-color: #ffffff;
   border-radius: 10px;
-  padding: 24px;
   border: 1px solid #d6e8da;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   transition: box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Fixed height — fills viewport minus navbar (~64px) and some margin */
+  height: calc(100vh - 80px);
+  min-height: 320px;
 }
 
 .bookings:hover,
 .contacts:hover,
-.users:hover {
+.users:hover,
+.completed:hover {
   box-shadow: 0 4px 20px rgba(45, 90, 61, 0.12);
 }
 
-/* ─── Panel Headers (if using h2/h3 inside panels) ─── */
+/* ─── Panel Header ─── */
 
 .bookings h2,
 .contacts h2,
-.users h2 {
+.users h2,
+.completed h2 {
   font-size: 16px;
   font-weight: 600;
   color: #2d5a3d;
-  margin-bottom: 16px;
-  padding-bottom: 10px;
+  padding: 20px 24px 14px;
   border-bottom: 2px solid #E4EFE7;
   text-transform: uppercase;
   letter-spacing: 0.8px;
+  flex-shrink: 0; /* never shrinks — always visible */
 }
 
-/* ─── Tables inside panels ─── */
+/* ─── Scrollable Card Area ─── */
+
+.bookings > *:not(h2),
+.contacts > *:not(h2),
+.users > *:not(h2),
+.completed > *:not(h2) {
+  overflow-y: auto;
+  padding: 16px;
+  scroll-behavior: smooth;
+}
+
+/* custom scrollbar */
+.bookings > *:not(h2)::-webkit-scrollbar,
+.contacts > *:not(h2)::-webkit-scrollbar,
+.users > *:not(h2)::-webkit-scrollbar,
+.completed > *:not(h2)::-webkit-scrollbar {
+  width: 5px;
+}
+
+.bookings > *:not(h2)::-webkit-scrollbar-track,
+.contacts > *:not(h2)::-webkit-scrollbar-track,
+.users > *:not(h2)::-webkit-scrollbar-track,
+.completed > *:not(h2)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bookings > *:not(h2)::-webkit-scrollbar-thumb,
+.contacts > *:not(h2)::-webkit-scrollbar-thumb,
+.users > *:not(h2)::-webkit-scrollbar-thumb,
+.completed > *:not(h2)::-webkit-scrollbar-thumb {
+  background: #c8dfd0;
+  border-radius: 10px;
+}
+
+/* ─── Panel Headers (tables) ─── */
 
 .bookings table,
 .contacts table,
-.users table {
+.users table,
+.completed table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
@@ -99,7 +139,8 @@
 
 .bookings th,
 .contacts th,
-.users th {
+.users th,
+.completed th {
   background-color: #E4EFE7;
   color: #2d5a3d;
   padding: 10px 12px;
@@ -112,7 +153,8 @@
 
 .bookings td,
 .contacts td,
-.users td {
+.users td,
+.completed td {
   padding: 10px 12px;
   border-bottom: 1px solid #edf3ef;
   color: #444;
@@ -120,17 +162,19 @@
 
 .bookings tr:last-child td,
 .contacts tr:last-child td,
-.users tr:last-child td {
+.users tr:last-child td,
+.completed tr:last-child td {
   border-bottom: none;
 }
 
 .bookings tr:hover td,
 .contacts tr:hover td,
-.users tr:hover td {
+.users tr:hover td,
+.completed tr:hover td {
   background-color: #f7fbf8;
 }
 
-/* ─── Action Buttons inside panels ─── */
+/* ─── Action Buttons ─── */
 
 .admin-action-btn {
   padding: 5px 12px;
@@ -166,33 +210,21 @@
   padding: 40px 0;
 }
 
-.bookings{
-  text-align: center;
-}
-
-.contacts{
-  text-align: center;
-}
-
-.users{
-  text-align: center;
-}
-
-
 /* ─── Responsive ─── */
 
 @media (max-width: 900px) {
   .admin-box {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     width: 95%;
     gap: 16px;
   }
 
   .bookings,
   .contacts,
-  .users {
-    min-height: auto;
-    width: 100%;
+  .users,
+  .completed {
+    height: 60vh;
+    min-height: 280px;
   }
 
   .admin-section {
@@ -208,5 +240,12 @@
   .admin-logout-btn {
     padding: 7px 16px;
     font-size: 13px;
+  }
+
+  .bookings,
+  .contacts,
+  .users,
+  .completed {
+    height: 55vh;
   }
 }
