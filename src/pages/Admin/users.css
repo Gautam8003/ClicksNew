@@ -1,31 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* ── Users Container ── */
 #users-container {
   font-family: 'Inter', sans-serif;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 32px 20px 60px;
-  background: #f5f6fa;
-  min-height: 100vh;
+  padding: 16px;
 }
 
-/* ── Count Banner ── */
+/* ── Count Banner — pinned at top ── */
 .count-banner {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #555;
-  background: #fff;
+  background: #f5f6fa;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  padding: 10px 16px;
+  padding: 8px 14px;
   display: inline-block;
-  margin-bottom: 24px;
+  margin: 14px 14px 10px 14px;
+  flex-shrink: 0;
 }
 
 .count-banner span {
@@ -33,56 +25,78 @@
   color: #2563eb;
 }
 
+/* ── Scrollable Cards Wrapper ── */
+.user-cards-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 14px 14px 14px;
+  scroll-behavior: smooth;
+}
+
+.user-cards-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+
+.user-cards-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.user-cards-wrapper::-webkit-scrollbar-thumb {
+  background: #c8dfd0;
+  border-radius: 10px;
+}
+
 /* ── User Card ── */
 .user-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  margin-bottom: 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
   overflow: hidden;
   transition: box-shadow 0.2s ease;
 }
 
 .user-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
 }
 
 /* ── User Header ── */
 .user-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
+  gap: 10px;
+  padding: 10px 14px;
   background: #f9fafb;
   border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
 }
 
 .user-serial {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #2563eb;
   background: #eff6ff;
   border-radius: 5px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   flex-shrink: 0;
 }
 
 .user-name {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #111827;
 }
 
 /* ── User Body ── */
 .user-body {
-  padding: 16px 18px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .user-body p {
-  font-size: 14px;
+  font-size: 13px;
   color: #374151;
   line-height: 1.5;
 }
@@ -93,7 +107,7 @@
 }
 
 .user-body code {
-  font-size: 12px;
+  font-size: 11px;
   color: #6b7280;
   background: #f3f4f6;
   border: 1px solid #e5e7eb;
@@ -106,14 +120,14 @@
 .user-body button {
   align-self: flex-end;
   margin-top: 4px;
-  padding: 6px 16px;
-  font-size: 13px;
+  padding: 5px 14px;
+  font-size: 12px;
   font-weight: 500;
   font-family: 'Inter', sans-serif;
   color: #dc2626;
   background: #fff5f5;
   border: 1px solid #fecaca;
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -127,37 +141,81 @@
 .no-users {
   text-align: center;
   color: #9ca3af;
-  font-size: 14px;
-  margin-top: 60px;
+  font-size: 13px;
+  margin-top: 40px;
 }
 
-/* ── Responsive ── */
-@media (max-width: 600px) {
+/* ── Tablet (max 900px) ── */
+@media (max-width: 900px) {
   #users-container {
-    padding: 24px 14px 48px;
+    height: 100%;
   }
 
   .user-header {
-    flex-wrap: wrap;
     gap: 6px;
+  }
+}
+
+/* ── Mobile (max 600px) ── */
+@media (max-width: 600px) {
+  .count-banner {
+    font-size: 12px;
+    padding: 7px 12px;
+    margin: 10px 10px 8px 10px;
+  }
+
+  .user-cards-wrapper {
+    padding: 0 10px 10px 10px;
+  }
+
+  .user-header {
+    padding: 8px 10px;
+  }
+
+  .user-name {
+    font-size: 12px;
+  }
+
+  .user-body {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .user-body p {
+    font-size: 12px;
+  }
+
+  .user-body code {
+    font-size: 10px;
   }
 
   .user-body button {
     align-self: stretch;
     text-align: center;
   }
+
+  .user-meta {
+    font-size: 10px !important;
+    padding-top: 6px;
+  }
 }
 
-@media (max-width: 360px) {
-  .user-name {
-    font-size: 13px;
+/* ── Small Mobile (max 380px) ── */
+@media (max-width: 380px) {
+  .count-banner {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .user-serial {
+    font-size: 10px;
   }
 
   .user-body p {
-    font-size: 13px;
+    font-size: 11px;
   }
 
   .user-body code {
-    font-size: 11px;
+    font-size: 9px;
   }
 }

@@ -37,26 +37,17 @@ export default function Users() {
   );
 
   return (
-    <div id="users-container">
-      <div className="count-banner">
-        Total Users: <span>{sortedUsers.length}</span>
-      </div>
+  <div id="users-container">
+    <div className="count-banner">
+      Total Users: <span>{sortedUsers.length}</span>
+    </div>
+    <div className="user-cards-wrapper">
       {sortedUsers.map(([uid, user], index) => (
         <div key={uid} className="user-card">
-          <div className="user-header">
-            <span className="user-serial">#{index + 1}</span>
-            <span className="user-name">👤 {user.username}</span>
-          </div>
-          <div className="user-body">
-            <p><strong>Email:</strong> {user.email}</p>
-            <p><strong>UID:</strong> <code>{uid}</code></p>
-            <p><strong>Total Bookings:</strong>{" "}
-              {user.bookings ? Object.keys(user.bookings).length : 0}
-            </p>
-            <button onClick={() => handleDelete(uid)}>Delete</button>
-          </div>
+          ...
         </div>
       ))}
     </div>
-  );
+  </div>
+);
 }
