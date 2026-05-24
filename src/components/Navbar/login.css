@@ -1,4 +1,4 @@
-.login-overlay{
+.login-overlay {
     position: fixed;
     inset: 0;
     display: flex;
@@ -11,15 +11,15 @@
     padding: 24px;
 }
 
-.login-box{
+.login-box {
     width: 100%;
-    max-width: 420px;
+    max-width: 520px;
     max-height: calc(100vh - 48px);
-    padding: 25px;
-    border-radius: 16px;
+    padding: 45px;
     position: relative;
-    background-color: #F5ECD7;
-    backdrop-filter: blur(1px);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.65);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
     animation: scaleIn 0.25s ease-in forwards;
     overflow-y: auto;
@@ -29,52 +29,35 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    max-width: 350px;
     gap: 15px;
-    margin: 0 auto;
 }
 
-.input-field{
+/* Inputs */
+.input-field {
     width: 100%;
-    border-radius: 8px;
-    padding: 12px 15px;
-    border: 1px solid #ccc;
     outline: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
     font-size: 16px;
 }
 
+/* Button container */
 .button {
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
+/* Actual button */
 .button button {
-    width: 100%;
-    padding: 14px 18px;
-    background: var(--accent-primary);
-    color: #fff;
-    border-radius: 14px;
+    padding: 10px 20px;
+    border-radius: 8px;
     border: none;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    transition: background 0.25s ease, transform 0.25s ease;
-}
-
-.button button:hover {
-    background: var(--accent-hover);
-    transform: translateY(-1px) scale(1.01);
-    box-shadow: 0 12px 24px rgba(255, 0, 118, 0.18);
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    border: none;
-    background: transparent;
-    font-size: 20px;
+    background-color: black;
+    color: white;
+    font-size: 16px;
     cursor: pointer;
-    color: var(--text-primary);
 }
 
 .error-text {
@@ -89,11 +72,49 @@
     margin-top: 8px;
 }
 
+.button button:hover {
+    background-color: #333;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 118, 0.2);
+}
+
 /* Tablet */
 @media (max-width: 768px) {
     .login-box {
         width: 360px;
         padding: 20px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .login-box {
+        width: 100%;  /* ✅ full width on small screens */
+dding: 20px;
     }
 }
 

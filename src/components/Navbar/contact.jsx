@@ -36,8 +36,8 @@ export default function Contact({ open, onClose, children }) {
                 <input type="text" placeholder="Name" className="input" value={name} onChange={(e)=>setName(e.target.value)}></input>
                 <input type="email" placeholder="Email" className="input" value={email} onChange={(e)=>setEmail(e.target.value)}></input>
                 <input type="text" placeholder="Query" className="input" value={query} onChange={(e)=>setQuery(e.target.value)}></input>
-                <div>
-                    <button className="button" type="button" onClick={handleSubmit}>Submit</button>
+                <div className="button">
+                    <button type="button" onClick={handleSubmit}>Submit</button>
                 </div>
             </div>
         </div>

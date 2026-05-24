@@ -13,9 +13,9 @@
 
 .sign-box {
     width: 100%;
-    max-width: 420px;
+    max-width: 520px;
     max-height: calc(100vh - 48px);
-    padding: 25px;
+    padding: 45px;
     position: relative;
     border-radius: 16px;
     backdrop-filter: blur(12px);
@@ -79,12 +79,27 @@
 /* Close button */
 .close-btn {
     position: absolute;
-    top: 10px;
+    top: 12px;
     right: 15px;
+    width: 32px;
+    height: 32px;
     border: none;
+    border-radius: 50%;
     background: transparent;
-    font-size: 20px;
+    color: var(--text-primary);
+    font-size: 16px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 0, 118, 0.2);
 }
 
 /* Tablet */
