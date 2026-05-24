@@ -9,7 +9,9 @@ export default function BookGrid() {
 
   const images = [
     { src: "/photos/wedding.png", title: "Wedding" },
-    { src: "/photos/birthdays.jpg", title: "Birthday" }
+    { src: "/photos/birthdays.jpg", title: "Birthday" },
+    { src: "/photos/maternity.jpg", title: "Maternity" },
+    { src: "/photos/travel.jpg", title: "Travel" }
   ];
 
   const handleImageClick = (e) => {
@@ -27,7 +29,7 @@ export default function BookGrid() {
       <div className="book-grid">
         {images.map((image, index) => (
           <div className="book-item" key={index}>
-            <Link to="/bookform" onClick={handleImageClick}>
+            <Link to="/bookform" state={{ functionName: image.title }} onClick={handleImageClick}>
               <img src={image.src} alt={image.title} />
               <div className="overlay">{image.title}</div>
             </Link>

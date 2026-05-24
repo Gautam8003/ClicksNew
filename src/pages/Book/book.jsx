@@ -10,6 +10,6 @@ export default function Book() {
                 <p>Book your date </p>
             </div>
             <BookGrid/>
-        </div>
+        </div>  
     );
 }

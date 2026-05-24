@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "./bookform.css";
-import { book } from "../../../backend/services/auth.js";
-import { auth, db } from "../../../backend/firebase.js";
-import { ref, onValue } from "firebase/database";
+import { book, listenToUserBookings } from "../../../backend/services/auth.js";
 
 const getTomorrow = () => {
   const d = new Date();
@@ -11,11 +10,15 @@ const getTomorrow = () => {
 };
 
 export default function BookForm() {
+  const location = useLocation();
+  const preselectedFunction = location.state?.functionName || "";
+
   const [name,          setName]         = useState("");
   const [date,          setDate]         = useState("");
   const [time,          setTime]         = useState("");
   const [phone,         setPhone]        = useState("");
   const [address,       setAddress]      = useState("");
+  const [functionName,  setFunctionName] = useState(preselectedFunction);
   const [error,         setError]        = useState("");
   const [success,       setSuccess]      = useState("");
   const [loading,       setLoading]      = useState(false);
@@ -23,25 +26,10 @@ export default function BookForm() {
 
   // ✅ Fetch current user's bookings in real time
   useEffect(() => {
-    const user = auth.currentUser;
-    if (!user) return;
-
-    const bookingsRef = ref(db, "users/" + user.uid + "/bookings");
-
-    const unsub = onValue(bookingsRef, (snap) => {
-      if (!snap.exists()) {
-        setPrevBookings([]);
-        return;
-      }
-      // Convert object → array and sort newest first
-      const data = Object.entries(snap.val()).map(([id, val]) => ({
-        id,
-        ...val,
-      }));
-      data.sort((a, b) => b.id - a.id);
-      setPrevBookings(data);
-    });
-
+    const unsub = listenToUserBookings(
+      (data) => setPrevBookings(data),
+      (err) => console.error(err)
+    );
     return () => unsub(); // cleanup listener on unmount
   }, []);
 
@@ -49,14 +37,14 @@ export default function BookForm() {
     setError("");
     setSuccess("");
 
-    if (!name || !date || !time || !phone || !address) {
+    if (!name || !date || !time || !phone || !address || !functionName) {
       setError("Please fill all the fields");
       return;
     }
 
     setLoading(true);
 
-    book(name, date, time, phone, address)
+    book(name, date, time, phone, address, functionName)
       .then(() => {
         setSuccess(`Booking confirmed for ${date} at ${time}!`);
         setName("");
@@ -64,6 +52,7 @@ export default function BookForm() {
         setTime("");
         setPhone("");
         setAddress("");
+        setFunctionName("");
       })
       .catch((err) => {
         setError(err.message);
@@ -81,6 +70,13 @@ export default function BookForm() {
         <div className="bookform-left">
           <h2 className="form-title">New Booking</h2>
 
+          <input
+            type="text"
+            placeholder="Function Name (e.g., Wedding, Birthday)"
+            className="input"
+            value={functionName}
+            onChange={(e) => setFunctionName(e.target.value)}
+          />
           <input
             type="text"
             placeholder="Name"
@@ -143,6 +139,12 @@ export default function BookForm() {
             <div className="booking-list">
               {prevBookings.map((b) => (
                 <div key={b.id} className="booking-card">
+                  {b.functionName && (
+                    <div className="booking-card-row">
+                      <span className="booking-label">Function</span>
+                      <span className="booking-value">{b.functionName}</span>
+                    </div>
+                  )}
                   <div className="booking-card-row">
                     <span className="booking-label">Name</span>
                     <span className="booking-value">{b.name}</span>

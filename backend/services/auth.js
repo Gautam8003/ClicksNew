@@ -12,10 +12,7 @@ export const signUp = async (email, password, username) => {
   try {
     const passwordRegex = /^(?=.*[0-9])(?=.*[@#$%&*?])[A-Za-z\d@#$%&*?]{9,}$/;
     if (!passwordRegex.test(password)) {
-      return {
-        status: "weak-password",
-        message: "Password must be at least 9 characters, include 1 number and 1 special character (@#$%&*?)",
-      };
+      throw new Error("Password must be at least 9 characters, include 1 number and 1 special character (@#$%&*?)");
     }
 
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -40,13 +37,13 @@ export const signUp = async (email, password, username) => {
   } catch (error) {
     switch (error.code) {
       case "auth/email-already-in-use":
-        return { status: "email-in-use", message: "An account with this email already exists" };
+        throw new Error("An account with this email already exists");
       case "auth/invalid-email":
-        return { status: "invalid-email", message: "Invalid email format" };
+        throw new Error("Invalid email format");
       case "auth/weak-password":
-        return { status: "weak-password", message: "Password is too weak" };
+        throw new Error("Password is too weak");
       default:
-        return { status: "error", message: error.message };
+        throw new Error(error.message);
     }
   }
 };
@@ -114,7 +111,7 @@ export const checkDateBooked = async (date) => {
 };
 
 // ─── Book ─────────────────────────────────────────────────────────────────────
-export const book = async (name, date, time, phone, address) => {
+export const book = async (name, date, time, phone, address, functionName = "") => {
   const phoneRegex = /^[0-9]{10}$/;
   if (!phoneRegex.test(phone)) {
     return Promise.reject(new Error("Invalid phone number"));
@@ -177,6 +174,7 @@ export const book = async (name, date, time, phone, address) => {
     time,
     phone,
     address,
+    functionName,
     createdAt: new Date().toISOString(),
   });
 
@@ -186,6 +184,7 @@ export const book = async (name, date, time, phone, address) => {
     time,
     phone,
     address,
+    functionName,
     createdAt: new Date().toISOString(),
   });
 };

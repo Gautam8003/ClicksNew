@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../backend/firebase";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Book from "./pages/Book/book";
 import About from "./pages/About/about";
@@ -22,6 +24,25 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState(
     () => localStorage.getItem("isAdmin") === "true" // reads once on mount
   );
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && user.emailVerified) {
+        const isUserAdmin = user.email === "gowthamsaravanan8003@gmail.com";
+        if (isUserAdmin) {
+          localStorage.setItem("isAdmin", "true");
+          setIsAdmin(true);
+        } else {
+          localStorage.removeItem("isAdmin");
+          setIsAdmin(false);
+        }
+      } else {
+        localStorage.removeItem("isAdmin");
+        setIsAdmin(false);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("isAdmin");

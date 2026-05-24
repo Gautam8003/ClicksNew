@@ -6,7 +6,7 @@ import { auth } from "../../../backend/firebase";
 import { logout } from "../../../backend/services/auth";
 import { Navigate } from "react-router-dom";
 
-export default function Navbar({ onContactClick, onLoginClick, onSignClick }) {
+export default function Navbar({ onContactClick, onLoginClick, onSignClick, isAdmin, onLogout }) {
 
   const [currentUser, setCurrentUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false); // 
@@ -27,15 +27,20 @@ const handleLogout = async () => {
   const result = await logout();
   if (result.status === "success") {
     setCurrentUser(null);
-    localStorage.removeItem("isAdmin"); // 
-    navigate('/', { replace: true });   // 
+    if (onLogout) {
+      onLogout();
+    } else {
+      localStorage.removeItem("isAdmin");
+    }
+    navigate('/', { replace: true });
   }
 };
 
   const handleBookClick = (e) => {
     if (!currentUser) {
       e.preventDefault();
-      alert("Please login to access the Book page");
+      onLoginClick();
+      return;
     }
     setMenuOpen(false); // close menu after click
   };
@@ -56,6 +61,11 @@ const handleLogout = async () => {
 
       <div className={`rightside ${menuOpen ? "open" : ""}`}>
         <ul className="nav-links">
+          {isAdmin && (
+            <li>
+              <Link to="/admin" onClick={() => setMenuOpen(false)}>Admin</Link>
+            </li>
+          )}
           <li>
             <Link to="/book" onClick={handleBookClick}>Book</Link>
           </li>

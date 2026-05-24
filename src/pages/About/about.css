@@ -1,44 +1,74 @@
+/* About page - simple, centered layout matching theme tokens */
 .about-container {
-    width: 100%;
-    min-height: 100vh;
+	width: 100%;
+	min-height: 100vh;
+	padding: 40px 18px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: transparent;
 }
 
-.about-section {
+.about-hero {
     width: 100%;
+    max-width: 1100px;
     min-height: 10vh;
+    margin-top: 20px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    background-color: #E4EFE7;
-    margin-top: 5px;
-    color: #222;
-}
-
-.about-section p {
-    font-size: 24px;
-    font-weight: 500;
     text-align: center;
-    margin-top: 15vh;
+    background-color: #E4EFE7;
+    padding: 28px 20px;
+    color: #222;
+    border-radius: 14px;
 }
 
-/* Tablet */
-@media (max-width: 768px) {
-    .about-section p {
-        font-size: 20px;
-        margin-top: 10vh;
-    }
+.about-hero h1 {
+	font-size: clamp(28px, 4vw, 40px);
+	color: var(--text-primary);
+	margin: 0 0 12px 0;
 }
 
-/* Mobile */
+.about-hero .lead {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 17px;
+	max-width: 760px;
+}
+
+.about-content {
+	width: 100%;
+	max-width: 1100px;
+	margin: 20px auto 0;
+	background: rgba(255,255,255,0.7);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-shadow);
+	border-radius: 12px;
+	padding: 22px;
+}
+
+.about-content h2 {
+	color: var(--text-primary);
+	margin: 14px 0 8px 0;
+	font-size: 18px;
+}
+
+.about-content p,
+.about-content li {
+	color: var(--text-secondary);
+	line-height: 1.6;
+	margin-bottom: 10px;
+}
+
+.about-content ul { margin-left: 18px; }
+
 @media (max-width: 480px) {
-    .about-section {
-        padding: 16px;
-        min-height: 8vh;
-    }
-
-    .about-section p {
-        font-size: 16px;
-        margin-top: 8vh;
-    }
+	.about-container { padding: 22px 12px; }
+	.about-content { padding: 16px; }
+	.about-hero h1 { font-size: 22px; }
 }
+
+.muted { color: var(--text-secondary); }
+

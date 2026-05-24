@@ -44,7 +44,15 @@ export default function Users() {
     <div className="user-cards-wrapper">
       {sortedUsers.map(([uid, user], index) => (
         <div key={uid} className="user-card">
-          ...
+          <div className="user-header">
+            <span className="user-serial">#{index + 1}</span>
+            <span className="user-name">{user.username || "Unknown"}</span>
+          </div>
+          <div className="user-body">
+            <p><strong>Email:</strong> {user.email || "N/A"}</p>
+            <p><strong>UID:</strong> <code>{uid}</code></p>
+            <button onClick={() => handleDelete(uid)}>Delete</button>
+          </div>
         </div>
       ))}
     </div>

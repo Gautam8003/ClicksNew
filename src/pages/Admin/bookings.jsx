@@ -33,26 +33,29 @@ export default function Bookings() {
 
   return (
     <div id="booking-container">
-        <div className="count-banner">
-            Total Bookings: <span>{sortedBookings.length}</span>
-        </div>
-      {sortedBookings.map(([dateKey, booking], index) => (
-        <div key={dateKey} className="booking-card">
-          <div className="booking-header">
-            <span className="booking-serial">#{index + 1}</span>
-            <span className="booking-date">📅 {booking.date}</span>
-            <span className="booking-time">🕐 {booking.time}</span>
+      <div className="count-banner">
+        Total Bookings: <span>{sortedBookings.length}</span>
+      </div>
+      <div className="booking-cards-wrapper">
+        {sortedBookings.map(([dateKey, booking], index) => (
+          <div key={dateKey} className="booking-card">
+            <div className="booking-header">
+              <span className="booking-serial">#{index + 1}</span>
+              <span className="booking-date">📅 {booking.date}</span>
+              <span className="booking-time">🕐 {booking.time}</span>
+            </div>
+            <div className="booking-body">
+              {booking.functionName && <p><strong>Function:</strong> {booking.functionName}</p>}
+              <p><strong>Name:</strong> {booking.name}</p>
+              <p><strong>Phone:</strong> {booking.phone}</p>
+              <p><strong>Address:</strong> {booking.address}</p>
+              <p className="booking-meta">
+                Booked On: {new Date(booking.createdAt).toLocaleString()}
+              </p>
+            </div>
           </div>
-          <div className="booking-body">
-            <p><strong>Name:</strong> {booking.name}</p>
-            <p><strong>Phone:</strong> {booking.phone}</p>
-            <p><strong>Address:</strong> {booking.address}</p>
-            <p className="booking-meta">
-              Booked On: {new Date(booking.createdAt).toLocaleString()}
-            </p>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

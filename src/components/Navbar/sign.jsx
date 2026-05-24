@@ -10,21 +10,26 @@ export default function Sign({ open, onClose }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    setError("");
     if (!email || !password || !username) {
-      alert("Please fill all fields");
+      setError("Please fill all fields");
       return;
     }
 
-    signUp(email, password, username)
-      .then(() => {
-        alert("Signup successful!");
-        onClose(); // close modal
-      })
-      .catch((err) => {
-        alert(err.message);
-      });
+    try {
+      const result = await signUp(email, password, username);
+      if (result?.status === "partial-success") {
+        alert(result.message);
+      } else {
+        alert("Signup successful! Check your email to verify your account.");
+      }
+      onClose(); // close modal
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -59,6 +64,8 @@ export default function Sign({ open, onClose }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+
+          {error && <p className="error-text">{error}</p>}
 
           <div className="button">
             <button type="button" onClick={handleSubmit}>
