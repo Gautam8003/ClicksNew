@@ -5,6 +5,7 @@ import Bookings from "./bookings.jsx";
 import Contacts from "./contacts.jsx";
 import Users from "./users.jsx";
 import Completed from "./completed.jsx";
+import MediaManager from "./mediamanager.jsx";
 import './admin.css';
 
 export default function Admin({ onLogout }) {
@@ -52,6 +53,11 @@ export default function Admin({ onLogout }) {
           <p>Completed</p>
           <Completed/>
         </div>
+      </div>
+
+      <div className="admin-media-section">
+        <h2 className="media-section-title">Manage Website Photos</h2>
+        <MediaManager />
       </div>
     </div>
   );

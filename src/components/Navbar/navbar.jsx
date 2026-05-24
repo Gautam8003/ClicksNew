@@ -48,7 +48,7 @@ const handleLogout = async () => {
   return (
     <nav className="navbar">
       <div className="nav-logo">
-        <Link to={"/"}>clicks</Link>
+        <Link to={"/"}>ClicksNew</Link>
       </div>
 
       {/* ✅ Hamburger icon — only visible on mobile */}

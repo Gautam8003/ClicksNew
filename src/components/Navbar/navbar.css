@@ -25,7 +25,6 @@
     list-style: none;
     text-decoration: none;
     color: var(--text-primary);
-    text-transform: uppercase;
     transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
