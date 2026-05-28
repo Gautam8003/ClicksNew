@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./bookgrid.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ref, onValue } from "firebase/database";
 import { auth, db } from "../../../backend/firebase";
 
@@ -12,7 +12,6 @@ const DEFAULT_CATEGORIES = [
 ];
 
 export default function BookGrid() {
-  const navigate = useNavigate();
   const [images, setImages] = useState(DEFAULT_CATEGORIES);
 
   useEffect(() => {

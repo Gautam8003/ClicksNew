@@ -34,6 +34,9 @@ export default function Admin({ onLogout }) {
 
       <div className="admin-section">
         <p>Admin Control</p>
+        <button type="button" onClick={handleLogout} className="logout-btn">
+          Logout
+        </button>
       </div>
 
       <div className="admin-box">

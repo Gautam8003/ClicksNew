@@ -4,14 +4,12 @@ import { signUp } from "../../../backend/services/auth.js";
 
 
 export default function Sign({ open, onClose }) {
-  if (!open) return null;
-
- 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  if (!open) return null;
   const handleSubmit = async () => {
     setError("");
     if (!email || !password || !username) {

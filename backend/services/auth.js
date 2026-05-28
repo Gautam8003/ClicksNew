@@ -21,7 +21,7 @@ export const signUp = async (email, password, username) => {
     try {
       await sendEmailVerification(user);
       await set(ref(db, "users/" + user.uid), { username, email });
-    } catch (postSignupError) {
+    } catch {
       return {
         status: "partial-success",
         message: "Account created but we couldn't send a verification email. Try logging in to resend.",

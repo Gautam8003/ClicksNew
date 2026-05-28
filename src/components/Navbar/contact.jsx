@@ -3,13 +3,13 @@ import "./contact.css";
 import {contact} from "../../../backend/services/auth.js"
 
 export default function Contact({ open, onClose, children }) {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [query, setQuery] = useState("");
+
     if (!open) return null;
 
-    const [name ,setName ]= useState("");
-    const [email,setEmail]= useState("");
-    const[query, setQuery] = useState("");
-
-   const handleSubmit = () => {
+    const handleSubmit = () => {
     if (!name || !email || !query) {
         alert("Please fill all the fields");
         return;
