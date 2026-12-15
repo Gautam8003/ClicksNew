@@ -1,21 +1,39 @@
+
 .navbar {
     width: 100%;
     padding: 15px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+
+    /* Transparent navbar */
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    box-shadow: none;
+
     position: sticky;
     top: 0;
     z-index: 100;
     box-sizing: border-box;
-    transition: all 0.3s ease;
+    transition: transform 0.35s ease, opacity 0.35s ease;
 }
 
+/* Navbar visibility */
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.navbar.nav-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Logo */
 .nav-logo a {
     font-size: 24px;
     font-weight: 800;
@@ -33,6 +51,7 @@
     text-shadow: 0 0 10px rgba(255, 0, 118, 0.3);
 }
 
+/* Navigation links */
 .rightside {
     display: flex;
     align-items: center;
@@ -79,15 +98,8 @@
     width: 100%;
 }
 
-.nav-buttons {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.contact-button,
-.login,
-.signin {
+/* Contact button */
+.contact-button {
     padding: 10px 22px;
     border-radius: 30px;
     cursor: pointer;
@@ -102,23 +114,9 @@
     transition: all 0.3s ease;
 }
 
-.contact-button:hover,
-.login:hover {
+.contact-button:hover {
     background-color: #ffffff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transform: translateY(-2px);
-}
-
-.signin {
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 4px 15px rgba(255, 0, 118, 0.3);
-}
-
-.signin:hover {
-    background: linear-gradient(135deg, var(--accent-hover), #ff7aa5);
-    box-shadow: 0 6px 20px rgba(255, 0, 118, 0.5);
     transform: translateY(-2px);
 }
 
@@ -155,9 +153,7 @@
         font-size: 15px;
     }
 
-    .contact-button,
-    .login,
-    .signin {
+    .contact-button {
         font-size: 14px;
         padding: 8px 16px;
     }
@@ -205,8 +201,14 @@
     }
 
     @keyframes slideDown {
-        from { opacity: 0; transform: translateY(-10px); }
-        to { opacity: 1; transform: translateY(0); }
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .nav-links {
@@ -216,15 +218,6 @@
         gap: 15px;
     }
 
-    .nav-buttons {
-        flex-direction: column;
-        width: 100%;
-        gap: 12px;
-        margin-top: 10px;
-    }
-
-    .login,
-    .signin,
     .contact-button {
         width: 100%;
         font-size: 16px;
