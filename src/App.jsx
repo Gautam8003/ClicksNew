@@ -2,12 +2,11 @@
 import React, { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Navbar from "./components/Navbar/navbar";
-import Home from "./pages/Home/home";
-import About from "./pages/About/about";
-
-import Footer from "./components/Footer/footer";
-import Contact from "./components/Navbar/contact";
+import Home from "./pages/home";
+import About from "./pages/about";
+import Navbar from "./components/navbar";
+import Footer from "./components/footer";
+import Contact from "./components/contact";
 
 export default function App() {
   const [openContact, setOpenContact] = useState(false);

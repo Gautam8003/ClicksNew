@@ -1,15 +1,15 @@
 import React, { useState } from "react";
 import "./contact.css";
-import {contact} from "../../../backend/services/auth.js"
+import {contact} from "../../backend/services/auth.js"
 
 export default function Contact({ open, onClose, children }) {
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [query, setQuery] = useState("");
-
     if (!open) return null;
 
-    const handleSubmit = () => {
+    const [name ,setName ]= useState("");
+    const [email,setEmail]= useState("");
+    const[query, setQuery] = useState("");
+
+   const handleSubmit = () => {
     if (!name || !email || !query) {
         alert("Please fill all the fields");
         return;
@@ -36,8 +36,8 @@ export default function Contact({ open, onClose, children }) {
                 <input type="text" placeholder="Name" className="input" value={name} onChange={(e)=>setName(e.target.value)}></input>
                 <input type="email" placeholder="Email" className="input" value={email} onChange={(e)=>setEmail(e.target.value)}></input>
                 <input type="text" placeholder="Query" className="input" value={query} onChange={(e)=>setQuery(e.target.value)}></input>
-                <div className="button">
-                    <button type="button" onClick={handleSubmit}>Submit</button>
+                <div>
+                    <button className="button" type="button" onClick={handleSubmit}>Submit</button>
                 </div>
             </div>
         </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import "./home.css";
-import Photogrid from "./photogrid.jsx";
+import Photogrid from "../components/photogrid.jsx";
 import {Link} from "react-router-dom";
 
 
