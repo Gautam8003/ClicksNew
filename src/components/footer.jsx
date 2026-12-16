@@ -1,18 +1,31 @@
 import React from "react";
 import "./footer.css";
 import { Link } from "react-router-dom";
+import { useMedia } from "../context/useMedia.js";
 
 /**
  * Site footer with ClicksNew branding, About/Contact navigation, contact details, and copyright.
  */
 export default function Footer({ onContactClick }) {
+  const { getSlot } = useMedia();
+  const footerMark = getSlot("footer-mark");
+
   return (
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            ClicksNew
-          </Link>
+          <div className="footer-logo-row">
+            {footerMark.url && footerMark.status === "published" && (
+              <img
+                src={footerMark.url}
+                alt={footerMark.title || "ClicksNew studio mark"}
+                className="footer-mark-img"
+              />
+            )}
+            <Link to="/" className="footer-logo">
+              ClicksNew
+            </Link>
+          </div>
           <p className="footer-tagline">
             Indian Celebrations &amp; Cultural Photography
           </p>

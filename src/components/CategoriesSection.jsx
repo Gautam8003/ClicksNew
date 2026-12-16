@@ -1,11 +1,14 @@
 import React from "react";
 import "./CategoriesSection.css";
-import { FEATURED_CATEGORIES } from "../data/portfolioData";
+import { useMedia } from "../context/useMedia.js";
 
 /**
  * Featured photography categories for Indian celebrations and occasions.
  */
 export default function CategoriesSection({ onSelectCategory }) {
+  const { getSectionSlots } = useMedia();
+  const categories = getSectionSlots("categories");
+
   return (
     <section className="section-container categories-section" id="categories">
       <div className="section-header">
@@ -19,18 +22,26 @@ export default function CategoriesSection({ onSelectCategory }) {
       </div>
 
       <div className="categories-grid">
-        {FEATURED_CATEGORIES.map((category) => (
+        {categories.map((category) => (
           <article className="category-item" key={category.id}>
             <div className="category-image-wrap">
-              <img src={category.image} alt={category.title} />
+              <img
+                src={category.url || category.fallbackUrl}
+                alt={category.title}
+                onError={(e) => {
+                  if (category.fallbackUrl && e.currentTarget.src !== category.fallbackUrl) {
+                    e.currentTarget.src = category.fallbackUrl;
+                  }
+                }}
+              />
             </div>
             <div className="category-body">
               <h3>{category.title}</h3>
-              <p>{category.subtitle}</p>
+              <p>{category.description}</p>
               <button
                 type="button"
                 className="category-link-btn"
-                onClick={() => onSelectCategory?.(category.id)}
+                onClick={() => onSelectCategory?.(category.category || "all")}
               >
                 View Collection
               </button>

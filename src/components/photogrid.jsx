@@ -1,23 +1,21 @@
 import React, { useState } from "react";
 import "./photogrid.css";
-import {
-  GALLERY_CATEGORIES,
-  PORTFOLIO_PHOTOS,
-  REGIONS,
-} from "../data/portfolioData";
+import { GALLERY_CATEGORIES, REGIONS } from "../data/portfolioData";
+import { useMedia } from "../context/useMedia.js";
 
 /**
  * Interactive Photography Gallery supporting category filtering, regional filtering,
- * and full-screen lightbox inspection.
+ * and full-screen lightbox inspection backed by centrally managed media records.
  */
 export default function Photogrid({
   selectedCategory = "all",
   onCategoryChange,
 }) {
+  const { gallery } = useMedia();
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [activePhotoIndex, setActivePhotoIndex] = useState(null);
 
-  const filteredPhotos = PORTFOLIO_PHOTOS.filter((photo) => {
+  const filteredPhotos = gallery.filter((photo) => {
     const matchesCategory =
       selectedCategory === "all" ||
       (selectedCategory === "other"
@@ -111,7 +109,15 @@ export default function Photogrid({
               key={photo.id}
               onClick={() => setActivePhotoIndex(index)}
             >
-              <img src={photo.src} alt={photo.title} />
+              <img
+                src={photo.src || photo.fallbackSrc}
+                alt={photo.title}
+                onError={(e) => {
+                  if (photo.fallbackSrc && e.currentTarget.src !== photo.fallbackSrc) {
+                    e.currentTarget.src = photo.fallbackSrc;
+                  }
+                }}
+              />
               <div className="photo-overlay">
                 <span className="photo-meta">{photo.state}</span>
                 <strong className="photo-title">{photo.title}</strong>
@@ -141,11 +147,15 @@ export default function Photogrid({
             >
               ✕
             </button>
-            <img src={activePhoto.src} alt={activePhoto.title} />
+            <img
+              src={activePhoto.src || activePhoto.fallbackSrc}
+              alt={activePhoto.title}
+            />
             <div className="lightbox-caption">
               <h3>{activePhoto.title}</h3>
               <p>
-                {activePhoto.state} — {activePhoto.caption}
+                {activePhoto.state}
+                {activePhoto.description ? ` — ${activePhoto.description}` : ""}
               </p>
             </div>
             {filteredPhotos.length > 1 && (

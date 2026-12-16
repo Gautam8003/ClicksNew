@@ -1,11 +1,15 @@
 import React from "react";
 import "./about.css";
 import { Link } from "react-router-dom";
+import { useMedia } from "../context/useMedia.js";
 
 /**
  * About ClicksNew page preserving the /about route with authentic studio context.
  */
 export default function About({ onContactClick }) {
+  const { getSlot } = useMedia();
+  const aboutPortrait = getSlot("about-portrait");
+
   return (
     <main className="aboutcontainer">
       <section className="about-hero">
@@ -17,6 +21,15 @@ export default function About({ onContactClick }) {
           affection, sacred traditions, and fleeting everyday emotion.
         </p>
       </section>
+
+      {aboutPortrait.url && aboutPortrait.status === "published" && (
+        <div className="about-portrait-wrap">
+          <img
+            src={aboutPortrait.url}
+            alt={aboutPortrait.title || "ClicksNew Photographer"}
+          />
+        </div>
+      )}
 
       <section className="about-details">
         <div className="about-card">
