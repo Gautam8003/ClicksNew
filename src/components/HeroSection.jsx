@@ -9,7 +9,7 @@ export default function HeroSection({ onExploreClick, onContactClick }) {
     <section className="hero-section" id="hero">
       <div className="hero-media">
         <img
-          src="/photos/Wedding.jpg"
+          src={`${import.meta.env.BASE_URL}photos/Wedding.jpg`}
           alt="Traditional Indian celebration photography by ClicksNew"
           className="hero-bg-image"
         />

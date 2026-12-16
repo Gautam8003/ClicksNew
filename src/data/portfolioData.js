@@ -1,33 +1,35 @@
+const photoUrl = (file) => `${import.meta.env.BASE_URL}photos/${file}`;
+
 export const FEATURED_CATEGORIES = [
   {
     id: "wedding",
     title: "Wedding Photography",
     subtitle: "Sacred rituals, candid emotions, and multi-day family celebrations.",
-    image: "/photos/Wedding.jpg",
+    image: photoUrl("Wedding.jpg"),
   },
   {
     id: "birthday",
     title: "Birthday Photography",
     subtitle: "Warm family gatherings, milestones, and joyful candid portraits.",
-    image: "/photos/birthday.jpg",
+    image: photoUrl("birthday.jpg"),
   },
   {
     id: "puberty",
     title: "Puberty Ceremony Photography",
     subtitle: "Traditional coming-of-age blessings such as Tamil Manjal Neerattu Vizha.",
-    image: "/photos/wedding.png",
+    image: photoUrl("wedding.png"),
   },
   {
     id: "baby-shower",
     title: "Baby Shower Photography",
     subtitle: "Valaikappu, Seemantham, and Godh Bharai blessings welcoming new life.",
-    image: "/photos/maternity.jpg",
+    image: photoUrl("maternity.jpg"),
   },
   {
     id: "other",
     title: "Other Celebrations",
     subtitle: "Engagement, Naming Ceremony, Anniversary, Housewarming, and Family Events.",
-    image: "/photos/travel.jpg",
+    image: photoUrl("travel.jpg"),
   },
 ];
 
@@ -55,7 +57,7 @@ export const REGIONS = [
 export const PORTFOLIO_PHOTOS = [
   {
     id: 1,
-    src: "/photos/Wedding.jpg",
+    src: photoUrl("Wedding.jpg"),
     title: "Tamil Muhurtham & Kanjivaram Silk",
     category: "wedding",
     region: "south",
@@ -64,7 +66,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 2,
-    src: "/photos/wedding.png",
+    src: photoUrl("wedding.png"),
     title: "Manjal Neerattu Vizha Traditions",
     category: "puberty",
     region: "south",
@@ -73,7 +75,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 3,
-    src: "/photos/maternity.jpg",
+    src: photoUrl("maternity.jpg"),
     title: "Kerala Valaikappu Blessings",
     category: "baby-shower",
     region: "south",
@@ -82,7 +84,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 4,
-    src: "/photos/birthday.jpg",
+    src: photoUrl("birthday.jpg"),
     title: "First Birthday Family Celebration",
     category: "birthday",
     region: "south",
@@ -91,7 +93,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 5,
-    src: "/photos/birthdays.jpg",
+    src: photoUrl("birthdays.jpg"),
     title: "Naming Ceremony & Cradle Blessing",
     category: "naming",
     region: "south",
@@ -100,7 +102,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 6,
-    src: "/photos/Wedding.jpg",
+    src: photoUrl("Wedding.jpg"),
     title: "Punjabi Anand Karaj & Baraat",
     category: "wedding",
     region: "north",
@@ -109,7 +111,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 7,
-    src: "/photos/travel.jpg",
+    src: photoUrl("travel.jpg"),
     title: "Rajasthani Heritage Engagement",
     category: "engagement",
     region: "north",
@@ -118,7 +120,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 8,
-    src: "/photos/wedding.png",
+    src: photoUrl("wedding.png"),
     title: "Bengali Shubho Drishti & Sindoor Daan",
     category: "wedding",
     region: "east",
@@ -127,7 +129,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 9,
-    src: "/photos/maternity.jpg",
+    src: photoUrl("maternity.jpg"),
     title: "Assamese & Odia Family Gatherings",
     category: "family-events",
     region: "east",
@@ -136,7 +138,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 10,
-    src: "/photos/Wedding.jpg",
+    src: photoUrl("Wedding.jpg"),
     title: "Gujarati Garba & Maharashtrian Lagn",
     category: "wedding",
     region: "west",
@@ -145,7 +147,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 11,
-    src: "/photos/birthday.jpg",
+    src: photoUrl("birthday.jpg"),
     title: "Milestone Anniversary Gathering",
     category: "anniversary",
     region: "north",
@@ -154,7 +156,7 @@ export const PORTFOLIO_PHOTOS = [
   },
   {
     id: 12,
-    src: "/photos/travel.jpg",
+    src: photoUrl("travel.jpg"),
     title: "Griha Pravesh Housewarming Rituals",
     category: "housewarming",
     region: "west",
@@ -171,22 +173,22 @@ export const CULTURAL_REGIONS = [
       {
         state: "Tamil Nadu",
         traditions: "Manjal Neerattu Vizha, Tamil temple & mandapam weddings, Seemantham",
-        image: "/photos/Wedding.jpg",
+        image: photoUrl("Wedding.jpg"),
       },
       {
         state: "Kerala",
         traditions: "Valaikappu ceremonies, Kasavu saree weddings, Sadya family gatherings",
-        image: "/photos/maternity.jpg",
+        image: photoUrl("maternity.jpg"),
       },
       {
         state: "Andhra Pradesh & Telangana",
         traditions: "Telugu Pellikuturu, Jeelakarra Bellam, and Namakaranam celebrations",
-        image: "/photos/wedding.png",
+        image: photoUrl("wedding.png"),
       },
       {
         state: "Karnataka",
         traditions: "Kannada Dhare Heredu, Kashi Yatre, and heritage family milestones",
-        image: "/photos/birthday.jpg",
+        image: photoUrl("birthday.jpg"),
       },
     ],
   },
@@ -197,17 +199,17 @@ export const CULTURAL_REGIONS = [
       {
         state: "Punjab",
         traditions: "Anand Karaj, Chooda ceremony, and energetic Sangeet celebrations",
-        image: "/photos/Wedding.jpg",
+        image: photoUrl("Wedding.jpg"),
       },
       {
         state: "Rajasthan",
         traditions: "Royal courtyard weddings, Haldi rituals, and vibrant traditional attire",
-        image: "/photos/travel.jpg",
+        image: photoUrl("travel.jpg"),
       },
       {
         state: "Uttar Pradesh & Himachal Pradesh",
         traditions: "Intimate Pahadi customs, Jaimala moments, and family anniversaries",
-        image: "/photos/birthdays.jpg",
+        image: photoUrl("birthdays.jpg"),
       },
     ],
   },
@@ -218,12 +220,12 @@ export const CULTURAL_REGIONS = [
       {
         state: "West Bengal",
         traditions: "Shubho Drishti, Saat Paak, and Sindoor Daan ceremonies",
-        image: "/photos/wedding.png",
+        image: photoUrl("wedding.png"),
       },
       {
         state: "Assam & Odisha",
         traditions: "Biya traditions, silk weaves, and sacred regional family rituals",
-        image: "/photos/maternity.jpg",
+        image: photoUrl("maternity.jpg"),
       },
     ],
   },
@@ -234,12 +236,12 @@ export const CULTURAL_REGIONS = [
       {
         state: "Gujarat",
         traditions: "Garba nights, Pithi ceremonies, and Griha Pravesh celebrations",
-        image: "/photos/travel.jpg",
+        image: photoUrl("travel.jpg"),
       },
       {
         state: "Maharashtra",
         traditions: "Antarpat, Mangalashtak, and traditional Maharashtrian family events",
-        image: "/photos/Wedding.jpg",
+        image: photoUrl("Wedding.jpg"),
       },
     ],
   },
@@ -252,7 +254,7 @@ export const EMOTIONAL_STORIES = [
     occasion: "Family & Wedding Rituals",
     caption:
       "A parent's silent tear, an elder's blessing, and the warmth of generations gathered in one room.",
-    image: "/photos/Wedding.jpg",
+    image: photoUrl("Wedding.jpg"),
   },
   {
     id: "story-2",
@@ -260,7 +262,7 @@ export const EMOTIONAL_STORIES = [
     occasion: "Baby Showers & Naming Ceremonies",
     caption:
       "Honoring gentle traditions from Valaikappu to first cradle songs with patience and care.",
-    image: "/photos/maternity.jpg",
+    image: photoUrl("maternity.jpg"),
   },
   {
     id: "story-3",
@@ -268,6 +270,6 @@ export const EMOTIONAL_STORIES = [
     occasion: "Birthdays & Family Milestones",
     caption:
       "Unscripted smiles between cousins, grandparents, and children that families revisit for decades.",
-    image: "/photos/birthday.jpg",
+    image: photoUrl("birthday.jpg"),
   },
 ];

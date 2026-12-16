@@ -42,7 +42,7 @@ export default function WhyChooseUsSection() {
 
         <div className="why-media">
           <img
-            src="/photos/travel.jpg"
+            src={`${import.meta.env.BASE_URL}photos/travel.jpg`}
             alt="Behind the scenes photography perspective by ClicksNew"
           />
           <p className="why-caption">
