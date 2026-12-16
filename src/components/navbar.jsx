@@ -1,35 +1,56 @@
-import React from "react";
+import React, { useState } from "react";
 import "./navbar.css";
 import { Link } from "react-router-dom";
 
-export default function Navbar({ onContactClick,onLoginClick,onSignClick }) {   
-    return (
-        <nav className="navbar">
-            <div className="nav-logo" >
-                <Link to={"/"} >clicks</Link>
-            </div>
+/**
+ * Primary navigation bar with ClicksNew branding, About route, and Contact trigger.
+ */
+export default function Navbar({ onContactClick }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-            <div className="rightside">
-                <ul className="nav-links">
-                    <li><Link to="/book">Book</Link></li>
+  const handleContactClick = () => {
+    setMenuOpen(false);
+    onContactClick?.();
+  };
 
-                    <li>
-                        <button 
-                            className="contact-button" 
-                            onClick={onContactClick}   
-                        >
-                            Contact
-                        </button>
-                    </li>
+  return (
+    <header className="navbar-wrapper">
+      <nav className="navbar" aria-label="Primary navigation">
+        <div className="nav-logo">
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            ClicksNew
+          </Link>
+        </div>
 
-                    <li><Link to="/about">About</Link></li>
-                </ul>
+        <button
+          type="button"
+          className="nav-toggle"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
 
-                <div className="nav-buttons">
-                    <button className="login" onClick={onLoginClick}>Login</button>
-                    <button className="signin" onClick={onSignClick}>SignIn</button>
-                </div>
-            </div>
-        </nav>
-    );
+        <div className={`rightside ${menuOpen ? "open" : ""}`}>
+          <ul className="nav-links">
+            <li>
+              <Link to="/about" onClick={() => setMenuOpen(false)}>
+                About
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="contact-button"
+                onClick={handleContactClick}
+              >
+                Contact
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  );
 }

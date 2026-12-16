@@ -1,46 +1,38 @@
-import React, { useState } from "react";
+import React from "react";
 import "./contact.css";
-import {contact} from "../../backend/services/auth.js"
+import EnquiryForm from "./EnquiryForm.jsx";
 
+/**
+ * Contact modal preserving Firebase enquiry submission.
+ */
 export default function Contact({ open, onClose, children }) {
-    if (!open) return null;
+  if (!open) return null;
 
-    const [name ,setName ]= useState("");
-    const [email,setEmail]= useState("");
-    const[query, setQuery] = useState("");
-
-   const handleSubmit = () => {
-    if (!name || !email || !query) {
-        alert("Please fill all the fields");
-        return;
-    }
-
-    contact(name, email, query)
-        .then(() => {
-            alert("Query Processed");
-            onClose();
-
-            setName("");
-            setEmail("");
-            setQuery("");
-        })
-        .catch((err) => {
-            alert(err.message);
-        });
-};
-    return (
-        <div className="contact-overlay" onClick={onClose}>
-            <div className="contactbox" onClick={(e) => e.stopPropagation()}>
-                <button className="close-btn" onClick={onClose}>x</button>
-                {children}
-                <input type="text" placeholder="Name" className="input" value={name} onChange={(e)=>setName(e.target.value)}></input>
-                <input type="email" placeholder="Email" className="input" value={email} onChange={(e)=>setEmail(e.target.value)}></input>
-                <input type="text" placeholder="Query" className="input" value={query} onChange={(e)=>setQuery(e.target.value)}></input>
-                <div>
-                    <button className="button" type="button" onClick={handleSubmit}>Submit</button>
-                </div>
-            </div>
-        </div>
-    );
+  return (
+    <div className="contact-overlay" onClick={onClose}>
+      <div
+        className="contactbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Contact ClicksNew"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="close-btn"
+          onClick={onClose}
+          aria-label="Close contact dialog"
+        >
+          ✕
+        </button>
+        {children}
+        <EnquiryForm
+          className="contact-modal-form"
+          inputClassName="input"
+          buttonClassName="button"
+          onSuccess={onClose}
+        />
+      </div>
+    </div>
+  );
 }
-

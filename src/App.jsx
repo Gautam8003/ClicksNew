@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
@@ -13,30 +12,31 @@ export default function App() {
 
   return (
     <>
-      {/* Navigation */}
-      <Navbar
-        onContactClick={() => setOpenContact(true)}
-      />
+      {/* 1. Navbar */}
+      <Navbar onContactClick={() => setOpenContact(true)} />
 
       {/* Website Pages */}
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route
+          path="/"
+          element={<Home onContactClick={() => setOpenContact(true)} />}
+        />
+        <Route
+          path="/about"
+          element={<About onContactClick={() => setOpenContact(true)} />}
+        />
 
         {/* Redirect unknown routes to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       {/* Contact Modal */}
-      <Contact
-        open={openContact}
-        onClose={() => setOpenContact(false)}
-      >
-        <h2>Contact Us</h2>
+      <Contact open={openContact} onClose={() => setOpenContact(false)}>
+        <h2>Contact ClicksNew</h2>
       </Contact>
 
-      {/* Footer */}
-      <Footer />
+      {/* 9. Footer */}
+      <Footer onContactClick={() => setOpenContact(true)} />
     </>
   );
 }
