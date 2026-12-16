@@ -1,26 +1,17 @@
 import React from "react";
 import "./HeroSection.css";
-import { useMedia } from "../context/useMedia.js";
 
 /**
  * Cinematic hero section introducing ClicksNew with portfolio and contact CTAs.
  */
 export default function HeroSection({ onExploreClick, onContactClick }) {
-  const { getSlot } = useMedia();
-  const heroMedia = getSlot("hero-bg");
-
   return (
     <section className="hero-section" id="hero">
       <div className="hero-media">
         <img
-          src={heroMedia.url || heroMedia.fallbackUrl}
-          alt={heroMedia.title || "Traditional Indian celebration photography by ClicksNew"}
+          src={`${import.meta.env.BASE_URL}photos/Wedding.jpg`}
+          alt="Traditional Indian celebration photography by ClicksNew"
           className="hero-bg-image"
-          onError={(e) => {
-            if (heroMedia.fallbackUrl && e.currentTarget.src !== heroMedia.fallbackUrl) {
-              e.currentTarget.src = heroMedia.fallbackUrl;
-            }
-          }}
         />
         <div className="hero-overlay" />
       </div>

@@ -1,14 +1,11 @@
 import React from "react";
 import "./StorytellingSection.css";
-import { useMedia } from "../context/useMedia.js";
+import { EMOTIONAL_STORIES } from "../data/portfolioData";
 
 /**
  * Photography-led emotional storytelling highlighting family bonds and traditions.
  */
 export default function StorytellingSection() {
-  const { getSectionSlots } = useMedia();
-  const stories = getSectionSlots("storytelling");
-
   return (
     <section className="section-container storytelling-section" id="stories">
       <div className="section-header">
@@ -21,23 +18,15 @@ export default function StorytellingSection() {
       </div>
 
       <div className="stories-list">
-        {stories.map((story) => (
+        {EMOTIONAL_STORIES.map((story) => (
           <article className="story-row" key={story.id}>
             <div className="story-image-wrap">
-              <img
-                src={story.url || story.fallbackUrl}
-                alt={story.title}
-                onError={(e) => {
-                  if (story.fallbackUrl && e.currentTarget.src !== story.fallbackUrl) {
-                    e.currentTarget.src = story.fallbackUrl;
-                  }
-                }}
-              />
+              <img src={story.image} alt={story.title} />
             </div>
             <div className="story-content">
-              <p className="story-occasion">{story.category}</p>
+              <p className="story-occasion">{story.occasion}</p>
               <h3>{story.title}</h3>
-              <p>{story.description}</p>
+              <p>{story.caption}</p>
             </div>
           </article>
         ))}

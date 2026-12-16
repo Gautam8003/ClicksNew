@@ -1,15 +1,11 @@
 import React from "react";
 import "./ContactSection.css";
 import EnquiryForm from "./EnquiryForm.jsx";
-import { useMedia } from "../context/useMedia.js";
 
 /**
  * Homepage Contact Section with WhatsApp, phone, and enquiry form.
  */
 export default function ContactSection() {
-  const { getSlot } = useMedia();
-  const contactMedia = getSlot("contact-banner");
-
   return (
     <section className="section-container contact-section" id="contact">
       <div className="contact-section-grid">
@@ -21,15 +17,6 @@ export default function ContactSection() {
             traditional family gathering anywhere in India? Reach out directly
             or send a short enquiry.
           </p>
-
-          {contactMedia.url && contactMedia.status === "published" && (
-            <div className="contact-feature-image">
-              <img
-                src={contactMedia.url}
-                alt={contactMedia.title || "ClicksNew celebration photography"}
-              />
-            </div>
-          )}
 
           <div className="contact-direct-links">
             <a

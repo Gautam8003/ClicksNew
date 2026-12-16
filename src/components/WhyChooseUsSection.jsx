@@ -1,15 +1,11 @@
 import React from "react";
 import "./WhyChooseUsSection.css";
 import { Link } from "react-router-dom";
-import { useMedia } from "../context/useMedia.js";
 
 /**
  * Authentic introduction to the photographer, approach, and behind-the-scenes work.
  */
 export default function WhyChooseUsSection() {
-  const { getSlot } = useMedia();
-  const btsMedia = getSlot("why-bts");
-
   return (
     <section className="section-container why-section" id="why-choose-us">
       <div className="why-layout">
@@ -46,17 +42,11 @@ export default function WhyChooseUsSection() {
 
         <div className="why-media">
           <img
-            src={btsMedia.url || btsMedia.fallbackUrl}
-            alt={btsMedia.title || "Behind the scenes photography perspective by ClicksNew"}
-            onError={(e) => {
-              if (btsMedia.fallbackUrl && e.currentTarget.src !== btsMedia.fallbackUrl) {
-                e.currentTarget.src = btsMedia.fallbackUrl;
-              }
-            }}
+            src={`${import.meta.env.BASE_URL}photos/travel.jpg`}
+            alt="Behind the scenes photography perspective by ClicksNew"
           />
           <p className="why-caption">
-            {btsMedia.title ||
-              "Behind the lens: observant framing built around people and place."}
+            Behind the lens: observant framing built around people and place.
           </p>
         </div>
       </div>

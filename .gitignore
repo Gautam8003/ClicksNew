@@ -25,10 +25,6 @@ dist-ssr
 .eslintcache
 .cache
 
-# Local server-side media fallback storage
-server/uploads/
-server/data/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

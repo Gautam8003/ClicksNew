@@ -17,20 +17,6 @@
   gap: 24px;
 }
 
-.footer-logo-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-mark-img {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  object-fit: cover;
-  display: block;
-}
-
 .footer-logo {
   font-size: 20px;
   font-weight: 700;

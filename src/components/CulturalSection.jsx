@@ -1,19 +1,16 @@
 import React, { useState } from "react";
 import "./CulturalSection.css";
-import { REGIONAL_GROUPS } from "../data/portfolioData";
-import { useMedia } from "../context/useMedia.js";
+import { CULTURAL_REGIONS } from "../data/portfolioData";
 
 /**
  * Showcases distinctive Indian state and regional celebration traditions.
  */
 export default function CulturalSection() {
-  const { getSectionSlots } = useMedia();
-  const [activeRegionId, setActiveRegionId] = useState(REGIONAL_GROUPS[0].id);
+  const [activeRegionId, setActiveRegionId] = useState(CULTURAL_REGIONS[0].id);
 
-  const regionalSlots = getSectionSlots("regional");
-  const activeStates = regionalSlots.filter(
-    (item) => item.region === activeRegionId
-  );
+  const activeRegion =
+    CULTURAL_REGIONS.find((region) => region.id === activeRegionId) ||
+    CULTURAL_REGIONS[0];
 
   return (
     <section className="section-container cultural-section" id="cultural">
@@ -28,14 +25,14 @@ export default function CulturalSection() {
       </div>
 
       <div className="cultural-tabs" role="tablist" aria-label="Indian regions">
-        {REGIONAL_GROUPS.map((region) => (
+        {CULTURAL_REGIONS.map((region) => (
           <button
             key={region.id}
             type="button"
             role="tab"
-            aria-selected={activeRegionId === region.id}
+            aria-selected={activeRegion.id === region.id}
             className={`cultural-tab ${
-              activeRegionId === region.id ? "active" : ""
+              activeRegion.id === region.id ? "active" : ""
             }`}
             onClick={() => setActiveRegionId(region.id)}
           >
@@ -45,22 +42,14 @@ export default function CulturalSection() {
       </div>
 
       <div className="cultural-states-grid">
-        {activeStates.map((item) => (
-          <article className="cultural-state-item" key={item.id}>
+        {activeRegion.states.map((item) => (
+          <article className="cultural-state-item" key={item.state}>
             <div className="cultural-state-img">
-              <img
-                src={item.url || item.fallbackUrl}
-                alt={`${item.title} cultural photography`}
-                onError={(e) => {
-                  if (item.fallbackUrl && e.currentTarget.src !== item.fallbackUrl) {
-                    e.currentTarget.src = item.fallbackUrl;
-                  }
-                }}
-              />
+              <img src={item.image} alt={`${item.state} cultural photography`} />
             </div>
             <div className="cultural-state-body">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <h3>{item.state}</h3>
+              <p>{item.traditions}</p>
             </div>
           </article>
         ))}
