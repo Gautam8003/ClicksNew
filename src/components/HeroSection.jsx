@@ -1,18 +1,53 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./HeroSection.css";
 
+const HERO_SLIDES = [
+  {
+    src: `${import.meta.env.BASE_URL}photos/Wedding.jpg`,
+    alt: "Traditional Indian wedding photography by ClicksNew",
+  },
+  {
+    src: `${import.meta.env.BASE_URL}photos/birthday.jpg`,
+    alt: "Warm Indian birthday celebration photography",
+  },
+  {
+    src: `${import.meta.env.BASE_URL}photos/maternity.jpg`,
+    alt: "Traditional baby shower and Valaikappu photography",
+  },
+  {
+    src: `${import.meta.env.BASE_URL}photos/wedding.png`,
+    alt: "Sacred Indian cultural rituals and ceremony moments",
+  },
+  {
+    src: `${import.meta.env.BASE_URL}photos/travel.jpg`,
+    alt: "Heritage celebrations and family portraits across India",
+  },
+];
+
 /**
- * Cinematic hero section introducing ClicksNew with portfolio and contact CTAs.
+ * Cinematic hero section with an auto-advancing photography slideshow.
  */
 export default function HeroSection({ onExploreClick, onContactClick }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="hero-section" id="hero">
       <div className="hero-media">
-        <img
-          src={`${import.meta.env.BASE_URL}photos/Wedding.jpg`}
-          alt="Traditional Indian celebration photography by ClicksNew"
-          className="hero-bg-image"
-        />
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`hero-bg-image ${index === activeIndex ? "active" : ""}`}
+          />
+        ))}
         <div className="hero-overlay" />
       </div>
 
@@ -42,6 +77,20 @@ export default function HeroSection({ onExploreClick, onContactClick }) {
             Contact
           </button>
         </div>
+      </div>
+
+      <div className="hero-dots" role="tablist" aria-label="Hero slideshow">
+        {HERO_SLIDES.map((slide, index) => (
+          <button
+            key={slide.src}
+            type="button"
+            role="tab"
+            aria-selected={index === activeIndex}
+            aria-label={`Show slide ${index + 1}`}
+            className={`hero-dot ${index === activeIndex ? "active" : ""}`}
+            onClick={() => setActiveIndex(index)}
+          />
+        ))}
       </div>
     </section>
   );

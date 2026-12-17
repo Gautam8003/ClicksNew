@@ -6,20 +6,39 @@
 }
 
 .cultural-tab {
-  padding: 8px 16px;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 6px;
+  padding: 8px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
   background-color: #fdfaf6;
   color: #1c1917;
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.cultural-tab:hover {
+  border-color: #c89b54;
+  background-color: rgba(200, 155, 84, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(28, 25, 23, 0.1);
 }
 
 .cultural-tab.active {
   background-color: #1c1917;
   color: #fdfaf6;
   border-color: #1c1917;
+}
+
+.cultural-tab.active:hover {
+  background-color: #c89b54;
+  border-color: #c89b54;
+  color: #1c1917;
 }
 
 .cultural-states-grid {

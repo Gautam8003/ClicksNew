@@ -2,8 +2,12 @@ import React from "react";
 import "./ContactSection.css";
 import EnquiryForm from "./EnquiryForm.jsx";
 
+const GMAIL_COMPOSE_URL =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=saravanastudio7@gmail.com&su=Photography%20Enquiry%20-%20ClicksNew";
+
 /**
- * Homepage Contact Section with WhatsApp, phone, and enquiry form.
+ * Homepage Contact Section with single clickable Phone/WhatsApp call link,
+ * clickable Studio Email Gmail compose link, and physical-underlined enquiry form.
  */
 export default function ContactSection() {
   return (
@@ -12,30 +16,44 @@ export default function ContactSection() {
         <div className="contact-cta">
           <p className="section-label">Get in Touch</p>
           <h2>Let&apos;s Preserve Your Family&apos;s Next Celebration</h2>
-          <p>
+          <p className="contact-cta-copy">
             Planning a wedding, puberty ceremony, baby shower, birthday, or
-            traditional family gathering anywhere in India? Reach out directly
-            or send a short enquiry.
+            traditional family gathering anywhere in India? Tap our number to
+            call, click our email to compose in Gmail, or send your enquiry
+            directly from the form.
           </p>
 
-          <div className="contact-direct-links">
-            <a
-              href="https://wa.me/919000000000"
-              target="_blank"
-              rel="noreferrer"
-              className="direct-btn whatsapp-btn"
-            >
-              Chat on WhatsApp
-            </a>
-            <a href="tel:+919000000000" className="direct-btn phone-btn">
-              Call +91 90000 00000
-            </a>
+          <div className="contact-info-list">
+            <div className="contact-info-item">
+              <span className="contact-info-tag">Phone / WhatsApp</span>
+              <a
+                href="tel:+919943764202"
+                className="contact-info-btn"
+                title="Call +91 99437 64202"
+              >
+                +91 99437 64202
+              </a>
+            </div>
+
+            <div className="contact-info-item">
+              <span className="contact-info-tag">Studio Email</span>
+              <a
+                href={GMAIL_COMPOSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-info-btn"
+                title="Compose email in Gmail"
+              >
+                saravanastudio7@gmail.com
+              </a>
+            </div>
           </div>
         </div>
 
         <EnquiryForm
           className="contact-section-form"
           heading="Send an Enquiry"
+          subtitle="Fill in your details and choose Gmail or WhatsApp below to send."
         />
       </div>
     </section>

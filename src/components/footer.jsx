@@ -30,8 +30,16 @@ export default function Footer({ onContactClick }) {
         </nav>
 
         <div className="footer-contact-info">
-          <p>Phone / WhatsApp: +91 90000 00000</p>
-          <p>Email: hello@clicksnew.in</p>
+          <p>
+            Phone / WhatsApp:{" "}
+            <a href="tel:+919943764202">+91 99437 64202</a>
+          </p>
+          <p>
+            Email:{" "}
+            <a href="mailto:saravanastudio7@gmail.com">
+              saravanastudio7@gmail.com
+            </a>
+          </p>
         </div>
       </div>
 

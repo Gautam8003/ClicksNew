@@ -5,19 +5,61 @@
   box-sizing: border-box;
 }
 
-/* ROOT (keep for fonts & rendering) */
+/* ROOT TYPOGRAPHY */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-accent: "Cinzel", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+
+  font-family: var(--font-body);
+  line-height: 1.6;
   font-weight: 400;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* BODY RESET (IMPORTANT) */
+/* BODY RESET */
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Shared enquiry feedback styles */
+.enquiry-feedback {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.enquiry-error {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border: 1px solid #fca5a5;
+}
+
+.enquiry-success {
+  background-color: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
 }
