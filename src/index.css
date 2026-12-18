@@ -5,18 +5,52 @@
   box-sizing: border-box;
 }
 
-/* ROOT TYPOGRAPHY */
+/* LUXURY CINEMATIC DESIGN TOKENS */
 :root {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-accent: "Cinzel", Georgia, serif;
-  --font-body: "Lora", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Core Palette: Deep Charcoal, Warm Black, Ivory & Subtle Champagne Gold */
+  --bg-obsidian: #0c0b0a;
+  --bg-charcoal: #141210;
+  --bg-charcoal-elevated: #1c1917;
+  --bg-ivory: #f6f0e6;
+  --bg-ivory-card: #fcf8f2;
+  --bg-sand: #ede5d8;
+
+  --text-ivory: #f6f0e6;
+  --text-ivory-muted: #c8c0b4;
+  --text-charcoal: #181512;
+  --text-stone: #575049;
+
+  --gold: #c9a46c;
+  --gold-soft: #dfc08d;
+  --gold-deep: #8d6b3c;
+
+  --border-light: rgba(24, 21, 18, 0.1);
+  --border-dark: rgba(246, 240, 230, 0.12);
+  --border-gold: rgba(201, 164, 108, 0.35);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
 
   font-family: var(--font-body);
   line-height: 1.6;
   font-weight: 400;
+  color: var(--text-charcoal);
+  background-color: var(--bg-obsidian);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* BODY RESET */
@@ -25,6 +59,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-body);
+  background-color: var(--bg-obsidian);
+  color: var(--text-charcoal);
+  overflow-x: clip;
 }
 
 h1,
@@ -43,13 +80,54 @@ select {
   font-family: inherit;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Scroll reveal helper (never delays above-the-fold or fails hidden) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.75s var(--ease-cinematic),
+    transform 0.75s var(--ease-cinematic);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 768px) {
+  .reveal-item {
+    transform: translate3d(0, 12px, 0);
+    transition-duration: 0.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Shared enquiry feedback styles */
 .enquiry-feedback {
   margin: 0;
-  padding: 9px 12px;
-  border-radius: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .enquiry-error {

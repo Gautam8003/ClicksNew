@@ -1,23 +1,35 @@
 .stories-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 36px;
 }
 
 .story-row {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 24px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
   align-items: center;
-  background-color: #fdfaf6;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 8px;
+  background-color: var(--bg-ivory-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  padding: 16px;
+}
+
+.story-row.story-row-reverse .story-image-wrap {
+  order: 2;
+}
+
+.story-row.story-row-reverse .story-content {
+  order: 1;
 }
 
 .story-image-wrap {
   width: 100%;
-  height: 280px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-sand);
 }
 
 .story-image-wrap img {
@@ -25,37 +37,70 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.7s var(--ease-cinematic);
+}
+
+.story-row:hover .story-image-wrap img {
+  transform: scale(1.03);
 }
 
 .story-content {
-  padding: 24px;
+  padding: 16px 22px;
 }
 
-.story-occasion {
-  margin: 0 0 8px;
-  font-size: 13px;
+.story-pillar {
+  margin: 0 0 10px;
+  font-family: var(--font-accent);
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #57534e;
+  letter-spacing: 0.16em;
+  color: var(--gold-deep);
+  font-weight: 600;
 }
 
 .story-content h3 {
-  margin: 0 0 10px;
-  font-size: 22px;
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.2;
+  color: var(--text-charcoal);
 }
 
-.story-content p {
+.story-occasion {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-stone);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.story-copy {
   margin: 0;
-  color: #44403c;
-  line-height: 1.6;
+  font-size: 15px;
+  color: var(--text-stone);
+  line-height: 1.75;
 }
 
-@media (max-width: 768px) {
-  .story-row {
+@media (max-width: 860px) {
+  .story-row,
+  .story-row.story-row-reverse {
     grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 14px;
   }
 
-  .story-image-wrap {
-    height: 220px;
+  .story-row.story-row-reverse .story-image-wrap,
+  .story-row.story-row-reverse .story-content {
+    order: initial;
+  }
+
+  .story-content {
+    padding: 6px 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-image-wrap img {
+    transition: none;
   }
 }

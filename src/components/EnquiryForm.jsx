@@ -1,5 +1,4 @@
-import React, { useRef, useState } from "react";
-import { contact } from "../../backend/services/auth.js";
+import React, { useId, useRef, useState } from "react";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_REGEX = /^[A-Za-z]+(?:\s+[A-Za-z]+)*$/;
@@ -20,8 +19,8 @@ function formatNameInput(rawValue) {
 }
 
 /**
- * Shared physical-underlined enquiry form used by both the Contact modal
- * and Homepage Contact section, with Gmail & WhatsApp logo submission.
+ * Shared physical-underlined enquiry form used by the Contact modal,
+ * dynamically importing Firebase logging only upon submission.
  */
 export default function EnquiryForm({
   className = "",
@@ -38,6 +37,7 @@ export default function EnquiryForm({
   const [fallbackLink, setFallbackLink] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const textareaRef = useRef(null);
+  const formId = useId();
 
   const adjustTextareaHeight = (el) => {
     if (!el) return;
@@ -89,7 +89,8 @@ export default function EnquiryForm({
 
   const finalizeSubmit = (trimmedName, trimmedEmail, trimmedQuery, linkInfo) => {
     setSubmitting(true);
-    contact(trimmedName, trimmedEmail, trimmedQuery)
+    import("../../backend/services/auth.js")
+      .then(({ contact }) => contact(trimmedName, trimmedEmail, trimmedQuery))
       .catch(() => {
         // Direct WhatsApp/Gmail remains active even if offline
       })
@@ -195,30 +196,41 @@ export default function EnquiryForm({
       ) : null}
 
       <div className="enquiry-field">
-        <label className="enquiry-label">Full Name</label>
+        <label className="enquiry-label" htmlFor={`${formId}-name`}>
+          Full Name
+        </label>
         <input
+          id={`${formId}-name`}
           type="text"
           className={`enquiry-underline-input ${inputClassName}`}
           value={name}
           required
+          autoComplete="name"
           onChange={handleNameChange}
         />
       </div>
 
       <div className="enquiry-field">
-        <label className="enquiry-label">Email Address</label>
+        <label className="enquiry-label" htmlFor={`${formId}-email`}>
+          Email Address
+        </label>
         <input
+          id={`${formId}-email`}
           type="email"
           className={`enquiry-underline-input ${inputClassName}`}
           value={email}
           required
+          autoComplete="email"
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
 
       <div className="enquiry-field">
-        <label className="enquiry-label">Celebration &amp; Event Details</label>
+        <label className="enquiry-label" htmlFor={`${formId}-details`}>
+          Celebration &amp; Event Details
+        </label>
         <textarea
+          id={`${formId}-details`}
           ref={textareaRef}
           rows={2}
           className={`enquiry-ruled-textarea ${inputClassName}`}
@@ -244,14 +256,8 @@ export default function EnquiryForm({
                 fill="#EA4335"
                 d="M20 18h-2V9.25L12 13.75 6 9.25V18H4V6h1.2l6.8 5.1L18.8 6H20v12z"
               />
-              <path
-                fill="#4285F4"
-                d="M4 6h1.2L6 9.25V18H4V6z"
-              />
-              <path
-                fill="#34A853"
-                d="M18.8 6H20v12h-2V9.25L18.8 6z"
-              />
+              <path fill="#4285F4" d="M4 6h1.2L6 9.25V18H4V6z" />
+              <path fill="#34A853" d="M18.8 6H20v12h-2V9.25L18.8 6z" />
               <path
                 fill="#FBBC05"
                 d="M5.2 6H6l6 4.5L18 6h.8L12 11.1 5.2 6z"
